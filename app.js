@@ -1,13 +1,13 @@
 
 /* =========================================
    AFTERWARD — RESEARCH ATLAS ENGINE
-   Ebola virus disease survivor research only
+   Evidence database: Ebola virus disease
 ========================================= */
 
 "use strict";
 
 /* =========================================
-   1. VERIFIED RESEARCH DATABASE
+   1. RESEARCH DATABASE
 ========================================= */
 
 const studies = [
@@ -16,17 +16,17 @@ const studies = [
         id: "EVD-001",
         title: "Neurological Manifestations in Adult Survivors of Ebola Virus Disease",
         year: 2026,
-        authors: "Billioux BJ et al.",
+        authors: "Billioux BJ, Reilly C, van Ryn C, et al.",
         journal: "JAMA Neurology",
         country: "Liberia",
         outcome: ["neurological", "cognitive"],
         type: "longitudinal",
-        design: "Prospective longitudinal cohort",
-        followUp: "More than 7 years",
-        population: "148 Ebola survivors and 81 control individuals",
-        summary: "A longitudinal neurological investigation examining symptoms and neurological examination findings among adult Ebola survivors. Many symptoms improved over time, although memory difficulties and other neurological symptoms remained at final follow-up.",
-        findings: "The study reported persistent memory loss and concentration difficulties at final evaluation compared with close contacts.",
-        limitations: "The study was conducted at a specific research site in Liberia. Findings should not automatically be generalized to every Ebola survivor population.",
+        design: "Longitudinal cohort study",
+        followUp: "7 years",
+        population: "148 adult Ebola survivors; 81 close contacts were enrolled as controls",
+        summary: "A longitudinal investigation of neurological symptoms and examination findings among adult Ebola virus disease survivors in Liberia.",
+        findings: "The study identified neurological abnormalities and symptoms persisting across seven years of follow-up. Many findings improved, while memory difficulties remained an important concern.",
+        limitations: "The study was conducted at a specific research site. Advanced diagnostic facilities were limited, and findings should not automatically be generalized to every survivor population.",
         doi: "10.1001/jamaneurol.2026.2112",
         url: "https://doi.org/10.1001/jamaneurol.2026.2112",
         source: "JAMA Neurology"
@@ -39,14 +39,14 @@ const studies = [
         authors: "PREVAIL III Study Group",
         journal: "New England Journal of Medicine",
         country: "Liberia",
-        outcome: ["multisystem", "neurological"],
+        outcome: ["multisystem"],
         type: "cohort",
         design: "Prospective observational cohort",
         followUp: "12 months",
-        population: "966 Ebola antibody-positive survivors and 2,350 close contacts",
-        summary: "A prospective study comparing health outcomes in Ebola survivors with those in close contacts.",
-        findings: "The study documented multiple health problems following Ebola virus disease and used a comparison group to investigate their association with infection.",
-        limitations: "The main follow-up period reported in this publication was 12 months. The paper investigated multiple organ systems rather than focusing exclusively on neurological outcomes.",
+        population: "966 Ebola survivors and 2,350 close contacts",
+        summary: "A prospective investigation comparing health outcomes among Ebola survivors and their close contacts.",
+        findings: "The study documented multiple health problems after Ebola virus disease. With the exception of uveitis, the prevalence of the assessed conditions declined during follow-up in both groups.",
+        limitations: "The reported comparison covers the first 12 months. The study investigates multiple organ systems rather than focusing exclusively on neurological or cognitive outcomes.",
         doi: "10.1056/NEJMoa1805435",
         url: "https://doi.org/10.1056/NEJMoa1805435",
         source: "New England Journal of Medicine"
@@ -56,19 +56,19 @@ const studies = [
         id: "EVD-003",
         title: "Understanding Long-term Evolution and Predictors of Sequelae of Ebola Virus Disease Survivors in Guinea: A 48-Month Prospective, Longitudinal Cohort Study (PostEboGui)",
         year: 2021,
-        authors: "Barry A et al.",
+        authors: "Diallo MSK et al.",
         journal: "Clinical Infectious Diseases",
         country: "Guinea",
         outcome: ["neurological", "multisystem"],
         type: "longitudinal",
-        design: "Prospective longitudinal cohort",
-        followUp: "48 months",
-        population: "802 Ebola survivors",
-        summary: "The PostEboGui study followed Ebola survivors for 48 months and investigated the evolution, incidence, prevalence and duration of post-Ebola symptoms.",
-        findings: "Neurological sequelae were still reported 48 months after discharge. The study reported a neurological sequelae prevalence of 30.55% at that point.",
-        limitations: "The study assessed multiple categories of clinical sequelae. Its neurological category should not be interpreted as a detailed assessment of every cognitive domain.",
-        doi: "10.1093/cid/ciab152",
-        url: "https://doi.org/10.1093/cid/ciab152",
+        design: "Prospective multicentre longitudinal cohort",
+        followUp: "Up to 48 months",
+        population: "722 survivors included in the final analysis",
+        summary: "The PostEboGui study investigated the long-term clinical, psychosocial, biological and other consequences of Ebola virus disease among survivors in Guinea.",
+        findings: "Symptoms were recurrent during follow-up, although their prevalence generally decreased between 18 and 48 months after discharge.",
+        limitations: "The study assessed multiple categories of sequelae. Its broad clinical categories should not be interpreted as detailed standardized testing of every cognitive domain.",
+        doi: "10.1093/cid/ciab168",
+        url: "https://doi.org/10.1093/cid/ciab168",
         source: "Clinical Infectious Diseases"
     },
 
@@ -85,8 +85,8 @@ const studies = [
         followUp: "Approximately 29 months after the outbreak",
         population: "49 probable and confirmed survivors and 157 seronegative contacts in the analysis",
         summary: "An investigation of longer-term health outcomes among survivors of the 2007 Bundibugyo Ebola virus outbreak.",
-        findings: "Survivors more frequently reported certain long-term health problems, including limitations associated with memory loss or confusion.",
-        limitations: "The study involved a relatively small survivor group and examined a specific outbreak and Ebola virus species.",
+        findings: "Survivors reported several health problems more frequently than contacts. Limitations associated with memory loss or confusion were also reported more frequently among survivors.",
+        limitations: "The study involved a relatively small survivor group and examined one specific outbreak and Ebola virus species.",
         doi: "10.1016/S1473-3099(15)70152-0",
         url: "https://doi.org/10.1016/S1473-3099(15)70152-0",
         source: "The Lancet Infectious Diseases"
@@ -96,19 +96,19 @@ const studies = [
         id: "EVD-005",
         title: "Post-Ebola Symptoms 7 Years After Infection: The Natural History of Long Ebola",
         year: 2023,
-        authors: "PREVAIL III research investigators",
+        authors: "Wohl DA et al.",
         journal: "Clinical Infectious Diseases",
         country: "Liberia",
         outcome: ["neurological", "multisystem"],
         type: "longitudinal",
-        design: "Longitudinal follow-up study",
+        design: "Longitudinal cohort follow-up",
         followUp: "Median 5.9 years",
-        population: "326 Ebola survivors enrolled during initial follow-up",
-        summary: "A study examining the evolution of post-Ebola symptoms over an extended follow-up period.",
-        findings: "The reporting of symptoms generally declined over time, but many survivors continued to report symptoms several years after infection.",
-        limitations: "The study considered a broad range of post-Ebola symptoms rather than focusing exclusively on neurological or cognitive outcomes.",
-        doi: "10.1093/cid/ciad252",
-        url: "https://doi.org/10.1093/cid/ciad252",
+        population: "326 Ebola survivors enrolled",
+        summary: "An investigation of the persistence and severity of symptoms among Ebola survivors over an extended follow-up period.",
+        findings: "Symptoms generally declined over time. However, five years after infection, many participants continued to report symptoms. Numbness of the hands or feet was the exception to the overall decline in reported symptoms.",
+        limitations: "The study examined a selected set of symptoms. It should not be interpreted as a comprehensive standardized assessment of cognition or neurological function.",
+        doi: "10.1093/cid/ciac732",
+        url: "https://doi.org/10.1093/cid/ciac732",
         source: "Clinical Infectious Diseases"
     }
 
@@ -116,33 +116,25 @@ const studies = [
 
 
 /* =========================================
-   2. SELECT HTML ELEMENTS
+   2. SELECT WEBSITE ELEMENTS
 ========================================= */
 
 const studyList = document.getElementById("study-list");
-
 const searchInput = document.getElementById("study-search");
-
 const outcomeFilter = document.getElementById("outcome-filter");
-
 const typeFilter = document.getElementById("type-filter");
 
 const studyCount = document.getElementById("study-count");
-
 const outcomeCount = document.getElementById("outcome-count");
-
 const yearCount = document.getElementById("year-count");
 
 const resultsMessage = document.getElementById("results-message");
 
 const studyDialog = document.getElementById("study-dialog");
-
 const studyDetails = document.getElementById("study-details");
-
 const closeDialog = document.getElementById("close-dialog");
 
 const comparisonArea = document.getElementById("comparison-area");
-
 const clearComparisonButton = document.getElementById("clear-comparison");
 
 const exportButton = document.getElementById("export-data");
@@ -156,7 +148,30 @@ let selectedStudies = [];
 
 
 /* =========================================
-   4. DATABASE STATISTICS
+   4. SAFE HTML TEXT
+========================================= */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, character => {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        };
+
+        return entities[character];
+
+    });
+
+}
+
+
+/* =========================================
+   5. DATABASE STATISTICS
 ========================================= */
 
 function updateStatistics() {
@@ -166,9 +181,11 @@ function updateStatistics() {
     const categories = new Set();
 
     studies.forEach(study => {
+
         study.outcome.forEach(category => {
             categories.add(category);
         });
+
     });
 
     outcomeCount.textContent = categories.size;
@@ -183,7 +200,7 @@ function updateStatistics() {
 
 
 /* =========================================
-   5. DISPLAY STUDY CARDS
+   6. DISPLAY STUDY CARDS
 ========================================= */
 
 function displayStudies(records) {
@@ -199,9 +216,11 @@ function displayStudies(records) {
             </div>
         `;
 
-        resultsMessage.textContent = "0 research records found.";
+        resultsMessage.textContent =
+            "0 research records found.";
 
         return;
+
     }
 
     records.forEach(study => {
@@ -211,10 +230,13 @@ function displayStudies(records) {
         card.className = "study-card";
 
         const tags = study.outcome.map(category => `
-            <span class="study-tag">${escapeHTML(category)}</span>
+            <span class="study-tag">
+                ${escapeHTML(category)}
+            </span>
         `).join("");
 
-        const isSelected = selectedStudies.includes(study.id);
+        const isSelected =
+            selectedStudies.includes(study.id);
 
         card.innerHTML = `
 
@@ -245,15 +267,17 @@ function displayStudies(records) {
                 <button
                     type="button"
                     data-action="details"
-                    data-id="${study.id}">
+                    data-id="${escapeHTML(study.id)}">
                     Explore study
                 </button>
 
                 <button
                     type="button"
                     data-action="compare"
-                    data-id="${study.id}">
-                    ${isSelected ? "Remove comparison" : "Compare"}
+                    data-id="${escapeHTML(study.id)}">
+                    ${isSelected
+                        ? "Remove comparison"
+                        : "Compare"}
                 </button>
 
             </div>
@@ -271,29 +295,6 @@ function displayStudies(records) {
 
 
 /* =========================================
-   6. SAFE HTML TEXT
-========================================= */
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
-
-    });
-
-}
-
-
-/* =========================================
    7. SEARCH AND FILTER
 ========================================= */
 
@@ -304,7 +305,6 @@ function filterStudies() {
         .toLowerCase();
 
     const selectedOutcome = outcomeFilter.value;
-
     const selectedType = typeFilter.value;
 
     const filtered = studies.filter(study => {
@@ -317,6 +317,7 @@ function filterStudies() {
             study.country,
             study.year,
             study.summary,
+            study.findings,
             study.id,
             study.outcome.join(" ")
 
@@ -333,7 +334,11 @@ function filterStudies() {
             selectedType === "all" ||
             study.type === selectedType;
 
-        return matchesSearch && matchesOutcome && matchesType;
+        return (
+            matchesSearch &&
+            matchesOutcome &&
+            matchesType
+        );
 
     });
 
@@ -348,7 +353,9 @@ function filterStudies() {
 
 function openStudyDetails(id) {
 
-    const study = studies.find(item => item.id === id);
+    const study = studies.find(
+        item => item.id === id
+    );
 
     if (!study) return;
 
@@ -360,30 +367,54 @@ function openStudyDetails(id) {
 
         <h2>${escapeHTML(study.title)}</h2>
 
-        <p><strong>Authors:</strong> ${escapeHTML(study.authors)}</p>
+        <p>
+            <strong>Authors:</strong>
+            ${escapeHTML(study.authors)}
+        </p>
 
-        <p><strong>Journal:</strong> ${escapeHTML(study.journal)}</p>
+        <p>
+            <strong>Journal:</strong>
+            ${escapeHTML(study.journal)}
+        </p>
 
-        <p><strong>Country:</strong> ${escapeHTML(study.country)}</p>
+        <p>
+            <strong>Country:</strong>
+            ${escapeHTML(study.country)}
+        </p>
 
-        <p><strong>Study design:</strong> ${escapeHTML(study.design)}</p>
+        <p>
+            <strong>Study design:</strong>
+            ${escapeHTML(study.design)}
+        </p>
 
-        <p><strong>Follow-up:</strong> ${escapeHTML(study.followUp)}</p>
+        <p>
+            <strong>Follow-up:</strong>
+            ${escapeHTML(study.followUp)}
+        </p>
 
-        <p><strong>Population:</strong> ${escapeHTML(study.population)}</p>
+        <p>
+            <strong>Population:</strong>
+            ${escapeHTML(study.population)}
+        </p>
 
         <hr>
 
         <p><strong>Study overview</strong></p>
+
         <p>${escapeHTML(study.summary)}</p>
 
         <p><strong>Reported findings</strong></p>
+
         <p>${escapeHTML(study.findings)}</p>
 
-        <p><strong>Interpretation and limitations</strong></p>
+        <p><strong>Limitations</strong></p>
+
         <p>${escapeHTML(study.limitations)}</p>
 
-        <p><strong>DOI:</strong> ${escapeHTML(study.doi)}</p>
+        <p>
+            <strong>DOI:</strong>
+            ${escapeHTML(study.doi)}
+        </p>
 
         <p>
             <a
@@ -436,9 +467,12 @@ function toggleComparison(id) {
 
         if (selectedStudies.length >= 3) {
 
-            alert("You can compare a maximum of 3 studies at once.");
+            alert(
+                "You can compare a maximum of 3 studies at once."
+            );
 
             return;
+
         }
 
         selectedStudies.push(id);
@@ -464,6 +498,7 @@ function renderComparison() {
         `;
 
         return;
+
     }
 
     const selectedRecords = studies.filter(
@@ -486,6 +521,7 @@ function renderComparison() {
 
     let table = `
         <table class="comparison-table">
+
             <thead>
                 <tr>
                     <th>Research details</th>
@@ -502,6 +538,7 @@ function renderComparison() {
     table += `
                 </tr>
             </thead>
+
             <tbody>
     `;
 
@@ -628,7 +665,8 @@ function exportResearchData() {
 
     link.href = url;
 
-    link.download = "AFTERWARD_Ebola_Research_Atlas.csv";
+    link.download =
+        "AFTERWARD_Ebola_Research_Atlas.csv";
 
     document.body.appendChild(link);
 
@@ -645,23 +683,36 @@ function exportResearchData() {
    13. EVENT LISTENERS
 ========================================= */
 
-searchInput.addEventListener("input", filterStudies);
+searchInput.addEventListener(
+    "input",
+    filterStudies
+);
 
-outcomeFilter.addEventListener("change", filterStudies);
+outcomeFilter.addEventListener(
+    "change",
+    filterStudies
+);
 
-typeFilter.addEventListener("change", filterStudies);
+typeFilter.addEventListener(
+    "change",
+    filterStudies
+);
 
-exportButton.addEventListener("click", exportResearchData);
+exportButton.addEventListener(
+    "click",
+    exportResearchData
+);
 
 
 studyList.addEventListener("click", event => {
 
-    const button = event.target.closest("button[data-action]");
+    const button = event.target.closest(
+        "button[data-action]"
+    );
 
     if (!button) return;
 
     const id = button.dataset.id;
-
     const action = button.dataset.action;
 
     if (action === "details") {
@@ -695,6 +746,7 @@ function initializeAtlas() {
 
 initializeAtlas();
 
-/* =========================================
-   END OF AFTERWARD APPLICATION
-========================================= */
+/* END OF AFTERWARD */
+
+
+    
