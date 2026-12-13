@@ -2,8 +2,8 @@
 "use strict";
 
 /* =========================================
-   AFTERWARD — RESEARCH ATLAS
-   Functional submission system
+   AFTERWARD — RESEARCH ATLAS ENGINE
+   Research database: data/studies.json
 ========================================= */
 
 const $ = id => document.getElementById(id);
@@ -47,9 +47,7 @@ function displayValue(value) {
     return "Not reported in this record";
   }
 
-  return Array.isArray(value)
-    ? value.join(", ")
-    : String(value);
+  return Array.isArray(value) ? value.join(", ") : String(value);
 }
 
 function getOutcomes(study) {
@@ -118,10 +116,7 @@ function loadCandidates() {
   } catch (error) {
     console.error("Storage loading failed:", error);
     state.candidates = [];
-    showMessage(
-      "Saved drafts could not be loaded. Check browser storage settings.",
-      "error"
-    );
+    showMessage("Saved drafts could not be loaded.", "error");
   }
 }
 
@@ -131,9 +126,7 @@ function saveCandidates() {
       STORAGE_KEY,
       JSON.stringify(state.candidates)
     );
-
     return true;
-
   } catch (error) {
     console.error("Storage saving failed:", error);
     return false;
@@ -145,11 +138,23 @@ function saveCandidates() {
 ========================================= */
 
 async function loadStudies() {
+  const message = $("results-message");
+
   try {
-    const response = await fetch("Data/studies.json");
+    // IMPORTANT: GitHub Pages is case-sensitive.
+    // The actual folder must be named "data".
+
+    const databaseURL = new URL(
+      "./data/studies.json",
+      document.baseURI
+    );
+
+    const response = await fetch(databaseURL.href);
 
     if (!response.ok) {
-      throw new Error("Dataset could not be loaded.");
+      throw new Error(
+        `Database request failed: HTTP ${response.status}`
+      );
     }
 
     const data = await response.json();
@@ -159,23 +164,32 @@ async function loadStudies() {
       : data.studies;
 
     if (!Array.isArray(records)) {
-      throw new Error("Dataset must contain an array of studies.");
+      throw new Error("The JSON file must contain a studies array.");
     }
 
     state.studies = records.filter(study =>
       study && study.id && study.title
     );
 
-  } catch (error) {
-    console.error("Research database error:", error);
-
-    state.studies = [];
-
-    const message = $("results-message");
+    console.log(
+      "AFTERWARD database loaded:",
+      state.studies.length,
+      "studies"
+    );
 
     if (message) {
       message.textContent =
-        "Research database unavailable. Check Data/studies.json.";
+        `${state.studies.length} research records loaded successfully.`;
+    }
+
+  } catch (error) {
+    console.error("AFTERWARD database error:", error);
+
+    state.studies = [];
+
+    if (message) {
+      message.textContent =
+        "Research database unavailable. Check that data/studies.json exists and contains valid JSON.";
     }
   }
 
@@ -196,13 +210,17 @@ function updateStatistics() {
     state.studies.map(study => study.year).filter(Boolean)
   );
 
-  const count = $("study-count");
-  const outcomeCount = $("outcome-count");
-  const yearCount = $("year-count");
+  if ($("study-count")) {
+    $("study-count").textContent = state.studies.length;
+  }
 
-  if (count) count.textContent = state.studies.length;
-  if (outcomeCount) outcomeCount.textContent = outcomes.size;
-  if (yearCount) yearCount.textContent = years.size;
+  if ($("outcome-count")) {
+    $("outcome-count").textContent = outcomes.size;
+  }
+
+  if ($("year-count")) {
+    $("year-count").textContent = years.size;
+  }
 }
 
 /* =========================================
@@ -267,7 +285,7 @@ function filterStudies() {
 }
 
 /* =========================================
-   RESEARCH ATLAS CARDS
+   RESEARCH ATLAS
 ========================================= */
 
 function displayStudies(records) {
@@ -283,7 +301,6 @@ function displayStudies(records) {
         <p>Try changing your search or filters.</p>
       </article>
     `;
-
     return;
   }
 
@@ -309,18 +326,15 @@ function displayStudies(records) {
         · ${escapeHTML(displayValue(study.country))}
       </p>
 
-      <p>
-        <strong>Design:</strong>
+      <p><strong>Design:</strong>
         ${escapeHTML(displayValue(getDesign(study)))}
       </p>
 
-      <p>
-        <strong>Population:</strong>
+      <p><strong>Population:</strong>
         ${escapeHTML(displayValue(study.population))}
       </p>
 
-      <p>
-        <strong>Follow-up:</strong>
+      <p><strong>Follow-up:</strong>
         ${escapeHTML(displayValue(study.followUp))}
       </p>
 
@@ -422,13 +436,13 @@ function openStudyDetails(id) {
 
     <p><strong>DOI:</strong> ${escapeHTML(displayValue(study.doi))}</p>
 
-    ${validURL(study.url || "")
-      ? `<a href="${escapeHTML(study.url)}"
-           target="_blank"
-           rel="noopener noreferrer">
-           OPEN ORIGINAL PUBLICATION ↗
-         </a>`
-      : "<p>Publication link unavailable.</p>"}
+    ${validURL(study.url || "") ? `
+      <a href="${escapeHTML(study.url)}"
+         target="_blank"
+         rel="noopener noreferrer">
+         OPEN ORIGINAL PUBLICATION ↗
+      </a>
+    ` : "<p>Publication link unavailable.</p>"}
 
     ${study.verificationNote
       ? `<p>${escapeHTML(study.verificationNote)}</p>`
@@ -511,7 +525,7 @@ function deleteCandidate(id) {
 }
 
 /* =========================================
-   COMPARISON
+   STUDY COMPARISON
 ========================================= */
 
 function toggleComparison(id) {
@@ -587,7 +601,7 @@ function renderComparison() {
 }
 
 /* =========================================
-   GAP ATLAS
+   RESEARCH GAP ATLAS
 ========================================= */
 
 function renderGapAtlas() {
@@ -702,7 +716,7 @@ function renderCharts() {
 }
 
 /* =========================================
-   ADD A STUDY — FUNCTIONAL FORM
+   ADD A STUDY
 ========================================= */
 
 function setupStudyForm() {
@@ -723,9 +737,7 @@ function setupStudyForm() {
     }
 
     const formData = new FormData(form);
-
-    const get = name =>
-      String(formData.get(name) || "").trim();
+    const get = name => String(formData.get(name) || "").trim();
 
     const title = get("title");
     const authors = get("authors");
@@ -771,7 +783,7 @@ function setupStudyForm() {
 
     if (duplicate) {
       showMessage(
-        "A record with the same title or DOI already exists. Check the atlas.",
+        "A record with the same title or DOI already exists.",
         "error"
       );
       return;
@@ -784,7 +796,6 @@ function setupStudyForm() {
         showMessage("Enter a valid HTTP or HTTPS URL.", "error");
         return;
       }
-
       url = identifier;
     } else if (doi) {
       url = "https://doi.org/" + doi;
@@ -829,7 +840,6 @@ function setupStudyForm() {
         "Could not save your submission. Browser storage may be disabled or full.",
         "error"
       );
-
       return;
     }
 
@@ -840,7 +850,7 @@ function setupStudyForm() {
     filterStudies();
 
     showMessage(
-      "Submission saved successfully! Your draft is now visible in the Research Atlas. Status: UNVERIFIED.",
+      "Submission saved successfully! Status: UNVERIFIED.",
       "success"
     );
 
@@ -986,7 +996,7 @@ $("export-data")?.addEventListener("click", () => {
 });
 
 /* =========================================
-   INITIALIZE
+   INITIALIZE ATLAS
 ========================================= */
 
 function initializeAtlas() {
