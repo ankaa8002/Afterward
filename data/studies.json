@@ -1,0 +1,129 @@
+
+{
+  "studies": [
+    {
+      "id": "EVD-001",
+      "title": "Neurological Manifestations in Adult Survivors of Ebola Virus Disease",
+      "authors": "Billioux BJ, Reilly C, van Ryn C, et al.",
+      "year": 2026,
+      "journal": "JAMA Neurology",
+      "country": "Liberia",
+      "population": "Adult Ebola survivors and close-contact controls",
+      "sampleSize": "148 survivors; 81 controls",
+      "design": "Prospective longitudinal cohort",
+      "type": "cohort",
+      "followUp": "More than 7 years",
+      "outcome": [
+        "neurological",
+        "cognitive"
+      ],
+      "summary": "A longitudinal study examining neurological symptoms and examination findings among adult Ebola survivors compared with close-contact controls.",
+      "findings": "Neurological symptoms and examination findings generally improved over time, although memory loss, irritability and difficulty concentrating remained more frequent among survivors at final evaluation.",
+      "limitations": "Adult population in Liberia; follow-up attrition occurred, and findings may not generalize to every survivor population.",
+      "outcomeAssessments": [
+        {
+          "outcome": "Neurological",
+          "status": "Studied",
+          "notes": "Neurological symptoms and examination findings were assessed longitudinally."
+        },
+        {
+          "outcome": "Cognitive",
+          "status": "Studied",
+          "notes": "Memory loss and concentration difficulties were assessed."
+        }
+      ],
+      "doi": "10.1001/jamaneurol.2026.2112",
+      "url": "https://jamanetwork.com/journals/jamaneurology/fullarticle/2850237"
+    },
+    {
+      "id": "EVD-002",
+      "title": "Long-term Sequelae in Ebola Virus Disease Survivors Receiving Anti-Ebola Virus Therapies in the Democratic Republic of the Congo: A Prospective Cohort Study",
+      "authors": "Dilu-Keti A, Tovar-Sanchez T, Cuer B, et al.",
+      "year": 2025,
+      "journal": "Open Forum Infectious Diseases",
+      "country": "Democratic Republic of the Congo",
+      "population": "Ebola survivors treated during the 10th outbreak",
+      "sampleSize": "750 survivors",
+      "design": "Prospective multicenter cohort",
+      "type": "cohort",
+      "followUp": "12 months of study follow-up",
+      "outcome": [
+        "neurological"
+      ],
+      "summary": "A prospective multicenter study investigating long-term clinical sequelae among Ebola survivors who received different anti-Ebola therapies.",
+      "findings": "The study reported neurological sequelae among survivors and investigated associations with treatment and participant characteristics. Some sequelae persisted for at least 38 months after discharge.",
+      "limitations": "The analysis included selected study sites. Treatment information was missing for 189 participants, limiting some treatment-related analyses.",
+      "outcomeAssessments": [
+        {
+          "outcome": "Neurological",
+          "status": "Studied",
+          "notes": "Neurological sequelae were explicitly evaluated."
+        }
+      ],
+      "doi": "10.1093/ofid/ofaf436",
+      "url": "https://academic.oup.com/ofid/article/12/8/ofaf436/8219544"
+    },
+    {
+      "id": "EVD-003",
+      "title": "Understanding Long-term Evolution and Predictors of Sequelae of Ebola Virus Disease Survivors in Guinea: A 48-Month Prospective, Longitudinal Cohort Study (PostEboGui)",
+      "authors": "Diallo MSK, Toure A, Sow MS, et al.",
+      "year": 2021,
+      "journal": "Clinical Infectious Diseases",
+      "country": "Guinea",
+      "population": "Ebola survivors aged 1 year and above",
+      "sampleSize": "802 enrolled; 722 included in the analysis with at least 6 months of follow-up",
+      "design": "Prospective multicenter open cohort",
+      "type": "cohort",
+      "followUp": "Up to 48 months",
+      "outcome": [
+        "neurological"
+      ],
+      "summary": "The PostEboGui study followed Ebola survivors in Guinea to investigate the evolution, prevalence, incidence and duration of post-Ebola sequelae.",
+      "findings": "Neurological sequelae remained present at 48 months after discharge, although the prevalence and incidence of symptoms generally decreased over time.",
+      "limitations": "The analysis required at least 6 months of follow-up. Results describe the participating survivor cohort and should not automatically be generalized to all populations.",
+      "outcomeAssessments": [
+        {
+          "outcome": "Neurological",
+          "status": "Studied",
+          "notes": "Neurological sequelae were explicitly evaluated during longitudinal follow-up."
+        }
+      ],
+      "doi": "10.1093/cid/ciab168",
+      "url": "https://academic.oup.com/cid/article/73/12/2166/6148739"
+    },
+    {
+      "id": "EVD-004",
+      "title": "Long-term sequelae after Ebola virus disease in Bundibugyo, Uganda: a retrospective cohort study",
+      "authors": "Clark DV, Kibuuka H, Millard M, et al.",
+      "year": 2015,
+      "journal": "The Lancet Infectious Diseases",
+      "country": "Uganda",
+      "population": "Adult Ebola survivors and seronegative contacts",
+      "sampleSize": "49 analyzed survivors; 157 analyzed contacts",
+      "design": "Retrospective cohort",
+      "type": "cohort",
+      "followUp": "Approximately 29 months after the outbreak",
+      "outcome": [
+        "neurological",
+        "cognitive"
+      ],
+      "summary": "An observational study examining long-term health outcomes and functional limitations among survivors of the 2007 Bundibugyo Ebola outbreak.",
+      "findings": "The study reported memory loss or confusion-related limitations, alongside other long-term health sequelae among survivors.",
+      "limitations": "The analysis was restricted to probable and confirmed survivors and seronegative contacts from a specific outbreak.",
+      "outcomeAssessments": [
+        {
+          "outcome": "Neurological",
+          "status": "Studied",
+          "notes": "Neurological-related symptoms and functional limitations were evaluated."
+        },
+        {
+          "outcome": "Cognitive",
+          "status": "Studied",
+          "notes": "Memory loss and confusion-related limitations were reported."
+        }
+      ],
+      "doi": "10.1016/S1473-3099(15)70152-0",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25910637/"
+    }
+  ]
+}
