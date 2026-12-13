@@ -3,13 +3,17 @@
 
 /* =========================================
    AFTERWARD — RESEARCH ATLAS ENGINE
-   Dataset: data/studies.json
+   Version 2.0
+   Verified dataset: data/studies.json
    ========================================= */
 
 const $ = id => document.getElementById(id);
 
+const STORAGE_KEY = "afterward_candidate_studies_v2";
+
 const state = {
   studies: [],
+  candidates: [],
   selectedStudies: [],
   activeGapStatus: ""
 };
@@ -45,6 +49,10 @@ function displayValue(value) {
     : String(value);
 }
 
+function normalize(value) {
+  return String(value ?? "").trim().toLowerCase();
+}
+
 function validURL(value) {
   try {
     const url = new URL(value);
@@ -52,6 +60,30 @@ function validURL(value) {
   } catch {
     return false;
   }
+}
+
+function allStudies() {
+  return [...state.studies, ...state.candidates];
+}
+
+function isCandidate(study) {
+  return study.verificationStatus === "UNVERIFIED";
+}
+
+function getAssessments(study) {
+  return Array.isArray(study.outcomeAssessments)
+    ? study.outcomeAssessments
+    : [];
+}
+
+function getOutcomes(study) {
+  return Array.isArray(study.outcome)
+    ? study.outcome
+    : [];
+}
+
+function getDesign(study) {
+  return study.design || study.type || "Not specified";
 }
 
 function downloadFile(filename, content, type) {
@@ -70,17 +102,15 @@ function downloadFile(filename, content, type) {
 }
 
 /* =========================================
-   2. LOAD THE RESEARCH DATASET
+   2. LOAD DATABASE AND SAVED SUBMISSIONS
    ========================================= */
 
 async function loadStudies() {
-  const message = $("results-message");
-
   try {
     const response = await fetch("data/studies.json");
 
     if (!response.ok) {
-      throw new Error("Research dataset not found.");
+      throw new Error("Could not load data/studies.json");
     }
 
     const data = await response.json();
@@ -90,7 +120,7 @@ async function loadStudies() {
       : data.studies;
 
     if (!Array.isArray(records)) {
-      throw new Error("Invalid dataset format.");
+      throw new Error("Invalid research database format.");
     }
 
     state.studies = records.filter(study =>
@@ -101,55 +131,89 @@ async function loadStudies() {
       Array.isArray(study.outcome)
     );
 
-    if (state.studies.length === 0) {
-      message.textContent =
-        "No verified research records are currently available.";
-    }
+    loadCandidates();
 
     initializeAtlas();
 
   } catch (error) {
-    console.error("AFTERWARD dataset error:", error);
+    console.error("AFTERWARD database error:", error);
+
+    $("results-message").textContent =
+      "Research dataset unavailable. Check that data/studies.json exists and contains valid JSON.";
 
     state.studies = [];
 
-    message.textContent =
-      "Research dataset unavailable. Check data/studies.json.";
-
+    loadCandidates();
     initializeAtlas();
+  }
+}
+
+function loadCandidates() {
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    state.candidates = Array.isArray(saved)
+      ? saved.filter(study =>
+          study &&
+          study.id &&
+          study.title &&
+          study.verificationStatus === "UNVERIFIED"
+        )
+      : [];
+
+  } catch (error) {
+    console.error("Could not load saved submissions:", error);
+    state.candidates = [];
+  }
+}
+
+function saveCandidates() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(state.candidates)
+    );
+
+    return true;
+
+  } catch (error) {
+    console.error("Could not save submissions:", error);
+    return false;
   }
 }
 
 /* =========================================
    3. STATISTICS
+   Verified studies only
    ========================================= */
 
 function updateStatistics() {
-  const studies = state.studies;
-
   const outcomes = new Set(
-    studies.flatMap(study => study.outcome)
+    state.studies.flatMap(getOutcomes)
   );
 
   const years = new Set(
-    studies.map(study => study.year)
+    state.studies.map(study => study.year)
   );
 
-  $("study-count").textContent = studies.length;
+  $("study-count").textContent = state.studies.length;
   $("outcome-count").textContent = outcomes.size;
   $("year-count").textContent = years.size;
 }
 
 /* =========================================
-   4. SEARCH AND FILTER
+   4. SEARCH AND FILTERS
    ========================================= */
 
 function filterStudies() {
-  const query = $("study-search").value.trim().toLowerCase();
-  const outcome = $("outcome-filter").value;
-  const type = $("type-filter").value;
+  const query = normalize($("study-search").value);
+  const outcome = normalize($("outcome-filter").value);
+  const type = normalize($("type-filter").value);
 
-  const filtered = state.studies.filter(study => {
+  const filtered = allStudies().filter(study => {
+
     const searchable = [
       study.id,
       study.title,
@@ -158,28 +222,31 @@ function filterStudies() {
       study.country,
       study.year,
       study.design,
+      study.population,
       study.summary,
       study.findings,
-      study.outcome
+      study.limitations,
+      study.doi
     ].join(" ").toLowerCase();
 
-    const matchesQuery = searchable.includes(query);
+    const matchesQuery =
+      !query || searchable.includes(query);
 
     const matchesOutcome =
-      !outcome || study.outcome.some(item =>
-        item.toLowerCase() === outcome.toLowerCase()
+      !outcome ||
+      getOutcomes(study).some(item =>
+        normalize(item) === outcome
       );
 
     const matchesType =
       !type ||
-      String(study.type || "").toLowerCase() === type.toLowerCase();
-
-    const assessments = study.outcomeAssessments || [];
+      normalize(study.type) === type ||
+      normalize(study.design).includes(type);
 
     const matchesGap =
       !state.activeGapStatus ||
-      assessments.some(item =>
-        item.status === state.activeGapStatus
+      getAssessments(study).some(item =>
+        normalize(item.status) === normalize(state.activeGapStatus)
       );
 
     return matchesQuery &&
@@ -192,19 +259,18 @@ function filterStudies() {
 }
 
 /* =========================================
-   5. STUDY CARDS
+   5. RESEARCH ATLAS CARDS
    ========================================= */
 
 function displayStudies(records) {
   const container = $("study-list");
-
   container.innerHTML = "";
 
   if (!records.length) {
     container.innerHTML = `
       <article class="study-card">
-        <h3>No studies match your search.</h3>
-        <p>Try changing your filters.</p>
+        <h3>No matching studies found.</h3>
+        <p>Try changing your search or filters.</p>
       </article>
     `;
 
@@ -216,7 +282,7 @@ function displayStudies(records) {
     const card = document.createElement("article");
     card.className = "study-card";
 
-    const tags = (study.outcome || []).map(item => `
+    const tags = getOutcomes(study).map(item => `
       <span class="tag">${escapeHTML(item)}</span>
     `).join("");
 
@@ -227,6 +293,10 @@ function displayStudies(records) {
       <span class="eyebrow">
         ${escapeHTML(study.id)} · ${escapeHTML(study.year)}
       </span>
+
+      ${isCandidate(study)
+        ? '<span class="tag">UNVERIFIED SUBMISSION</span>'
+        : '<span class="tag">VERIFIED DATASET RECORD</span>'}
 
       <h3>${escapeHTML(study.title)}</h3>
 
@@ -241,7 +311,7 @@ function displayStudies(records) {
 
       <p>
         <strong>Design:</strong>
-        ${escapeHTML(displayValue(study.design))}
+        ${escapeHTML(displayValue(getDesign(study)))}
       </p>
 
       <p>
@@ -249,12 +319,14 @@ function displayStudies(records) {
         ${escapeHTML(displayValue(study.followUp))}
       </p>
 
-      <button data-action="details"
+      <button type="button"
+        data-action="details"
         data-id="${escapeHTML(study.id)}">
         EXPLORE STUDY
       </button>
 
-      <button class="secondary-button"
+      <button type="button"
+        class="secondary-button"
         data-action="compare"
         data-id="${escapeHTML(study.id)}">
         ${selected ? "REMOVE FROM COMPARISON" : "COMPARE"}
@@ -265,7 +337,7 @@ function displayStudies(records) {
   });
 
   $("results-message").textContent =
-    `Showing ${records.length} of ${state.studies.length} studies.`;
+    `Showing ${records.length} of ${allStudies().length} research records.`;
 }
 
 /* =========================================
@@ -273,23 +345,24 @@ function displayStudies(records) {
    ========================================= */
 
 function openStudyDetails(id) {
-  const study = state.studies.find(item => item.id === id);
+  const study = allStudies().find(item => item.id === id);
 
   if (!study) return;
 
-  const assessments = (study.outcomeAssessments || [])
-    .map(item => `
-      <p>
-        <strong>${escapeHTML(item.outcome)}:</strong>
-        ${escapeHTML(item.status)}
-        ${item.notes ? " — " + escapeHTML(item.notes) : ""}
-      </p>
-    `).join("");
+  const assessments = getAssessments(study).map(item => `
+    <p>
+      <strong>${escapeHTML(item.outcome)}:</strong>
+      ${escapeHTML(item.status)}
+      ${item.note || item.notes
+        ? " — " + escapeHTML(item.note || item.notes)
+        : ""}
+    </p>
+  `).join("");
 
   const publicationLink = validURL(study.url)
     ? `<a href="${escapeHTML(study.url)}"
          target="_blank" rel="noopener noreferrer">
-         OPEN ORIGINAL PUBLICATION →
+         OPEN ORIGINAL PUBLICATION ↗
        </a>`
     : `<p>Publication URL not available.</p>`;
 
@@ -298,6 +371,10 @@ function openStudyDetails(id) {
       ${escapeHTML(study.id)} · ${escapeHTML(study.year)}
     </span>
 
+    ${isCandidate(study)
+      ? "<p><strong>UNVERIFIED SUBMISSION — NOT PART OF THE VERIFIED DATASET</strong></p>"
+      : ""}
+
     <h2>${escapeHTML(study.title)}</h2>
 
     <p><strong>Authors:</strong> ${escapeHTML(displayValue(study.authors))}</p>
@@ -305,13 +382,13 @@ function openStudyDetails(id) {
     <p><strong>Country:</strong> ${escapeHTML(displayValue(study.country))}</p>
     <p><strong>Population:</strong> ${escapeHTML(displayValue(study.population))}</p>
     <p><strong>Sample size:</strong> ${escapeHTML(displayValue(study.sampleSize))}</p>
-    <p><strong>Study design:</strong> ${escapeHTML(displayValue(study.design))}</p>
+    <p><strong>Study design:</strong> ${escapeHTML(displayValue(getDesign(study)))}</p>
     <p><strong>Follow-up:</strong> ${escapeHTML(displayValue(study.followUp))}</p>
 
     <hr>
 
     <h3>Study overview</h3>
-    <p>${escapeHTML(displayValue(study.summary))}</p>
+    <p>${escapeHTML(displayValue(study.summary || study.notes))}</p>
 
     <h3>Reported findings</h3>
     <p>${escapeHTML(displayValue(study.findings))}</p>
@@ -320,13 +397,17 @@ function openStudyDetails(id) {
     <p>${escapeHTML(displayValue(study.limitations))}</p>
 
     <h3>Outcome assessment</h3>
-    ${assessments || "<p>No outcome classifications supplied.</p>"}
+    ${assessments || "<p>No outcome classifications supplied. This does not establish that an outcome was not assessed.</p>"}
 
     <hr>
 
     <p><strong>DOI:</strong> ${escapeHTML(displayValue(study.doi))}</p>
 
     ${publicationLink}
+
+    ${study.verificationNote
+      ? `<p><strong>Verification note:</strong> ${escapeHTML(study.verificationNote)}</p>`
+      : ""}
   `;
 
   $("study-dialog").showModal();
@@ -340,7 +421,7 @@ function renderEvidenceRecords() {
   const container = $("evidence-list");
   container.innerHTML = "";
 
-  state.studies.forEach(study => {
+  allStudies().forEach(study => {
     const card = document.createElement("article");
     card.className = "evidence-card";
 
@@ -358,7 +439,12 @@ function renderEvidenceRecords() {
         · ${escapeHTML(study.year)}
       </p>
 
-      <button data-evidence-id="${escapeHTML(study.id)}">
+      ${isCandidate(study)
+        ? '<span class="tag">UNVERIFIED</span>'
+        : ""}
+
+      <button type="button"
+        data-evidence-id="${escapeHTML(study.id)}">
         VIEW FULL RECORD →
       </button>
     `;
@@ -369,6 +455,7 @@ function renderEvidenceRecords() {
 
 /* =========================================
    8. STUDY COMPARISON
+   Maximum four records
    ========================================= */
 
 function toggleComparison(id) {
@@ -377,8 +464,8 @@ function toggleComparison(id) {
       state.selectedStudies.filter(item => item !== id);
 
   } else {
-    if (state.selectedStudies.length >= 3) {
-      alert("You can compare a maximum of three studies.");
+    if (state.selectedStudies.length >= 4) {
+      alert("You can compare a maximum of four studies.");
       return;
     }
 
@@ -390,35 +477,46 @@ function toggleComparison(id) {
 }
 
 function renderComparison() {
-  const records = state.studies.filter(study =>
+  const records = allStudies().filter(study =>
     state.selectedStudies.includes(study.id)
   );
 
   $("comparison-area").innerHTML = records.length
-    ? `<p>${records.length} studies selected for comparison.</p>`
+    ? `<p>${records.length} of 4 studies selected. Candidate submissions are labelled unverified.</p>`
     : `<p>Select studies from the Research Atlas to compare them.</p>`;
 
   const body = $("comparison-table-body");
   body.innerHTML = "";
 
+  if (!records.length) {
+    body.innerHTML = `
+      <tr>
+        <td colspan="5">No studies selected yet.</td>
+      </tr>
+    `;
+    return;
+  }
+
   const fields = [
-    ["Study", "title"],
-    ["Population", "population"],
-    ["Sample size", "sampleSize"],
-    ["Design", "design"],
-    ["Follow-up", "followUp"],
-    ["Outcomes", "outcome"],
-    ["Findings", "findings"],
-    ["Limitations", "limitations"]
+    ["Study", study => study.title],
+    ["Record status", study =>
+      isCandidate(study) ? "UNVERIFIED" : "VERIFIED DATASET"],
+    ["Population", study => study.population],
+    ["Sample size", study => study.sampleSize],
+    ["Design", study => getDesign(study)],
+    ["Follow-up", study => study.followUp],
+    ["Outcomes", study => getOutcomes(study)],
+    ["Findings", study => study.findings],
+    ["Limitations", study => study.limitations]
   ];
 
-  fields.forEach(([label, key]) => {
+  fields.forEach(([label, getter]) => {
     const row = document.createElement("tr");
 
     row.innerHTML = `
       <th>${escapeHTML(label)}</th>
       ${records.map(study => `
-        <td>${escapeHTML(displayValue(study[key]))}</td>
+        <td>${escapeHTML(displayValue(getter(study)))}</td>
       `).join("")}
     `;
 
@@ -428,6 +526,7 @@ function renderComparison() {
 
 /* =========================================
    9. DATA EXPLORER
+   Verified records only
    ========================================= */
 
 function renderBarChart(elementId, data) {
@@ -471,19 +570,15 @@ function renderCharts() {
   state.studies.forEach(study => {
     years[study.year] = (years[study.year] || 0) + 1;
 
-    (study.outcome || []).forEach(item => {
+    getOutcomes(study).forEach(item => {
       outcomes[item] = (outcomes[item] || 0) + 1;
     });
 
-    if (study.design) {
-      designs[study.design] =
-        (designs[study.design] || 0) + 1;
-    }
+    const design = getDesign(study);
+    designs[design] = (designs[design] || 0) + 1;
 
-    if (study.followUp) {
-      followups[study.followUp] =
-        (followups[study.followUp] || 0) + 1;
-    }
+    const followup = study.followUp || "Not specified";
+    followups[followup] = (followups[followup] || 0) + 1;
   });
 
   renderBarChart("year-chart", years);
@@ -494,6 +589,7 @@ function renderCharts() {
 
 /* =========================================
    10. GAP ATLAS
+   Only explicitly classified assessments
    ========================================= */
 
 function renderGapAtlas() {
@@ -505,10 +601,12 @@ function renderGapAtlas() {
   });
 
   state.studies.forEach(study => {
-    (study.outcomeAssessments || []).forEach(item => {
-      if (OUTCOME_STATUSES.includes(item.status)) {
-        counts[item.status]++;
-      }
+    getAssessments(study).forEach(item => {
+      const status = OUTCOME_STATUSES.find(
+        value => normalize(value) === normalize(item.status)
+      );
+
+      if (status) counts[status]++;
     });
   });
 
@@ -528,10 +626,11 @@ function renderGapAtlas() {
       <p>${escapeHTML(descriptions[status])}</p>
 
       <span class="tag">
-        ${counts[status]} classified records
+        ${counts[status]} classified assessments
       </span>
 
-      <button class="secondary-button"
+      <button type="button"
+        class="secondary-button"
         data-gap-status="${escapeHTML(status)}">
         EXPLORE RECORDS
       </button>
@@ -540,44 +639,123 @@ function renderGapAtlas() {
 }
 
 /* =========================================
-   11. ADD A STUDY — DRAFT EXPORT
+   11. ADD A STUDY
+   Saves unverified candidate locally
    ========================================= */
 
-$("study-form").addEventListener("submit", event => {
-  event.preventDefault();
+function setupStudyForm() {
+  const form = $("study-form");
 
-  const form = event.currentTarget;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
 
-  if (!form.reportValidity()) return;
+    if (!form.reportValidity()) return;
 
-  const data = new FormData(form);
+    const data = new FormData(form);
 
-  const draft = {
-    id: "DRAFT-" + Date.now(),
-    title: data.get("title").trim(),
-    authors: data.get("authors").trim(),
-    year: Number(data.get("year")),
-    country: data.get("country").trim(),
-    design: data.get("design").trim(),
-    doi: data.get("doi").trim(),
-    notes: data.get("notes").trim(),
-    verificationStatus: "PENDING VERIFICATION",
-    datasetStatus: "DRAFT — NOT INCLUDED IN VERIFIED DATA",
-    outcome: [],
-    outcomeAssessments: []
-  };
+    const title = String(data.get("title") || "").trim();
+    const authors = String(data.get("authors") || "").trim();
+    const year = Number(data.get("year"));
+    const country = String(data.get("country") || "").trim();
+    const design = String(data.get("design") || "").trim();
+    const identifier = String(data.get("doi") || "").trim();
+    const notes = String(data.get("notes") || "").trim();
 
-  downloadFile(
-    "AFTERWARD_study_draft.json",
-    JSON.stringify(draft, null, 2),
-    "application/json"
-  );
+    const message = $("submission-message");
 
-  $("submission-message").textContent =
-    "Draft exported. It has NOT been verified or added to the main dataset.";
+    if (
+      !title ||
+      !authors ||
+      !Number.isInteger(year) ||
+      year < 1900 ||
+      year > 2100
+    ) {
+      message.textContent =
+        "Please enter a valid title, author list and publication year.";
+      return;
+    }
 
-  form.reset();
-});
+    const cleanIdentifier = identifier
+      .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
+      .replace(/^doi:\s*/i, "")
+      .trim();
+
+    const duplicate = allStudies().some(study => {
+      const sameTitle =
+        normalize(study.title) === normalize(title);
+
+      const existingDOI = String(study.doi || "")
+        .replace(/^https?:\/\/(dx\.)?doi\.org\//i, "")
+        .replace(/^doi:\s*/i, "")
+        .trim();
+
+      const sameDOI =
+        cleanIdentifier &&
+        existingDOI &&
+        normalize(cleanIdentifier) === normalize(existingDOI);
+
+      return sameTitle || sameDOI;
+    });
+
+    if (duplicate) {
+      message.textContent =
+        "Possible duplicate detected. Please check the existing research records.";
+      return;
+    }
+
+    const url = /^https?:\/\//i.test(identifier)
+      ? identifier
+      : cleanIdentifier
+        ? "https://doi.org/" + cleanIdentifier
+        : "";
+
+    if (url && !validURL(url)) {
+      message.textContent = "Please provide a valid publication URL or DOI.";
+      return;
+    }
+
+    const candidate = {
+      id: "CAND-" + Date.now(),
+      title,
+      authors,
+      year,
+      country,
+      design,
+      type: "candidate",
+      doi: cleanIdentifier,
+      url,
+      notes,
+      summary: notes,
+      population: "Not supplied",
+      sampleSize: "Not supplied",
+      followUp: "Not supplied",
+      outcome: [],
+      outcomeAssessments: [],
+      findings: "Not independently reviewed.",
+      limitations: "Candidate record. Original publication requires verification.",
+      verificationStatus: "UNVERIFIED"
+    };
+
+    state.candidates.push(candidate);
+
+    if (!saveCandidates()) {
+      state.candidates.pop();
+
+      message.textContent =
+        "Could not save this submission. Browser storage may be unavailable or full.";
+      return;
+    }
+
+    form.reset();
+
+    message.textContent =
+      "Study draft saved successfully in this browser. Status: UNVERIFIED.";
+
+    renderEvidence();
+    filterStudies();
+    renderComparison();
+  });
+}
 
 /* =========================================
    12. EXPORT DATA
@@ -586,26 +764,44 @@ $("study-form").addEventListener("submit", event => {
 function exportJSON() {
   downloadFile(
     "AFTERWARD_research_records.json",
-    JSON.stringify(state.studies, null, 2),
+    JSON.stringify({
+      verifiedStudies: state.studies,
+      unverifiedSubmissions: state.candidates
+    }, null, 2),
     "application/json"
   );
 }
 
 function exportCSV() {
   const fields = [
-    "id", "title", "year", "authors",
-    "journal", "country", "population",
-    "sampleSize", "design", "followUp",
-    "outcome", "summary", "findings",
-    "limitations", "doi", "url"
+    "id",
+    "title",
+    "year",
+    "authors",
+    "journal",
+    "country",
+    "population",
+    "sampleSize",
+    "design",
+    "followUp",
+    "outcome",
+    "summary",
+    "findings",
+    "limitations",
+    "doi",
+    "url",
+    "verificationStatus"
   ];
 
   const quote = value =>
     '"' + String(value ?? "").replace(/"/g, '""') + '"';
 
+  const records = allStudies();
+
   const rows = [
     fields.map(quote).join(","),
-    ...state.studies.map(study =>
+
+    ...records.map(study =>
       fields.map(field =>
         quote(Array.isArray(study[field])
           ? study[field].join("; ")
@@ -699,11 +895,12 @@ $("export-data").addEventListener("click", () => {
 
 function initializeAtlas() {
   updateStatistics();
-  displayStudies(state.studies);
+  filterStudies();
   renderComparison();
   renderEvidenceRecords();
   renderCharts();
   renderGapAtlas();
+  setupStudyForm();
 }
 
 loadStudies();
