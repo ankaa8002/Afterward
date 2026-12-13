@@ -1,17 +1,13 @@
 
-/* =========================================
-   AFTERWARD — RESEARCH ATLAS ENGINE
-   Evidence database: Ebola virus disease
-========================================= */
-
 "use strict";
 
 /* =========================================
-   1. RESEARCH DATABASE
+   AFTERWARD — RESEARCH ATLAS ENGINE
 ========================================= */
 
-const studies = [
+/* 1. RESEARCH DATABASE */
 
+const studies = [
     {
         id: "EVD-001",
         title: "Neurological Manifestations in Adult Survivors of Ebola Virus Disease",
@@ -23,15 +19,14 @@ const studies = [
         type: "longitudinal",
         design: "Longitudinal cohort study",
         followUp: "7 years",
-        population: "148 adult Ebola survivors; 81 close contacts were enrolled as controls",
+        population: "148 adult Ebola survivors; 81 close contacts enrolled as controls",
         summary: "A longitudinal investigation of neurological symptoms and examination findings among adult Ebola virus disease survivors in Liberia.",
-        findings: "The study identified neurological abnormalities and symptoms persisting across seven years of follow-up. Many findings improved, while memory difficulties remained an important concern.",
-        limitations: "The study was conducted at a specific research site. Advanced diagnostic facilities were limited, and findings should not automatically be generalized to every survivor population.",
+        findings: "Reported neurological symptoms and examination findings across extended follow-up.",
+        limitations: "Findings should be interpreted in the context of the study population, setting and assessment methods.",
         doi: "10.1001/jamaneurol.2026.2112",
         url: "https://doi.org/10.1001/jamaneurol.2026.2112",
         source: "JAMA Neurology"
     },
-
     {
         id: "EVD-002",
         title: "A Longitudinal Study of Ebola Sequelae in Liberia",
@@ -44,14 +39,13 @@ const studies = [
         design: "Prospective observational cohort",
         followUp: "12 months",
         population: "966 Ebola survivors and 2,350 close contacts",
-        summary: "A prospective investigation comparing health outcomes among Ebola survivors and their close contacts.",
-        findings: "The study documented multiple health problems after Ebola virus disease. With the exception of uveitis, the prevalence of the assessed conditions declined during follow-up in both groups.",
-        limitations: "The reported comparison covers the first 12 months. The study investigates multiple organ systems rather than focusing exclusively on neurological or cognitive outcomes.",
+        summary: "A prospective investigation comparing health outcomes among Ebola survivors and close contacts.",
+        findings: "The study documented multiple health problems after Ebola virus disease. With the exception of uveitis, the prevalence of assessed conditions declined during follow-up in both groups.",
+        limitations: "The study covers the first 12 months and investigates multiple organ systems.",
         doi: "10.1056/NEJMoa1805435",
         url: "https://doi.org/10.1056/NEJMoa1805435",
         source: "New England Journal of Medicine"
     },
-
     {
         id: "EVD-003",
         title: "Understanding Long-term Evolution and Predictors of Sequelae of Ebola Virus Disease Survivors in Guinea: A 48-Month Prospective, Longitudinal Cohort Study (PostEboGui)",
@@ -64,14 +58,13 @@ const studies = [
         design: "Prospective multicentre longitudinal cohort",
         followUp: "Up to 48 months",
         population: "722 survivors included in the final analysis",
-        summary: "The PostEboGui study investigated the long-term clinical, psychosocial, biological and other consequences of Ebola virus disease among survivors in Guinea.",
+        summary: "The PostEboGui study investigated long-term clinical, psychosocial and biological consequences of Ebola virus disease.",
         findings: "Symptoms were recurrent during follow-up, although their prevalence generally decreased between 18 and 48 months after discharge.",
-        limitations: "The study assessed multiple categories of sequelae. Its broad clinical categories should not be interpreted as detailed standardized testing of every cognitive domain.",
+        limitations: "Broad clinical categories should not be interpreted as standardized assessment of every cognitive domain.",
         doi: "10.1093/cid/ciab168",
         url: "https://doi.org/10.1093/cid/ciab168",
         source: "Clinical Infectious Diseases"
     },
-
     {
         id: "EVD-004",
         title: "Long-term sequelae after Ebola virus disease in Bundibugyo, Uganda: a retrospective cohort study",
@@ -83,15 +76,14 @@ const studies = [
         type: "retrospective",
         design: "Retrospective cohort study",
         followUp: "Approximately 29 months after the outbreak",
-        population: "49 probable and confirmed survivors and 157 seronegative contacts in the analysis",
-        summary: "An investigation of longer-term health outcomes among survivors of the 2007 Bundibugyo Ebola virus outbreak.",
-        findings: "Survivors reported several health problems more frequently than contacts. Limitations associated with memory loss or confusion were also reported more frequently among survivors.",
-        limitations: "The study involved a relatively small survivor group and examined one specific outbreak and Ebola virus species.",
+        population: "49 probable and confirmed survivors and 157 seronegative contacts",
+        summary: "An investigation of longer-term health outcomes among survivors of the 2007 Bundibugyo Ebola outbreak.",
+        findings: "Survivors reported several health problems more frequently than contacts. Memory loss or confusion was also reported more frequently among survivors.",
+        limitations: "The study involved a relatively small survivor group and examined one specific outbreak.",
         doi: "10.1016/S1473-3099(15)70152-0",
         url: "https://doi.org/10.1016/S1473-3099(15)70152-0",
         source: "The Lancet Infectious Diseases"
     },
-
     {
         id: "EVD-005",
         title: "Post-Ebola Symptoms 7 Years After Infection: The Natural History of Long Ebola",
@@ -104,142 +96,113 @@ const studies = [
         design: "Longitudinal cohort follow-up",
         followUp: "Median 5.9 years",
         population: "326 Ebola survivors enrolled",
-        summary: "An investigation of the persistence and severity of symptoms among Ebola survivors over an extended follow-up period.",
-        findings: "Symptoms generally declined over time. However, five years after infection, many participants continued to report symptoms. Numbness of the hands or feet was the exception to the overall decline in reported symptoms.",
-        limitations: "The study examined a selected set of symptoms. It should not be interpreted as a comprehensive standardized assessment of cognition or neurological function.",
+        summary: "An investigation of the persistence and severity of symptoms among Ebola survivors over extended follow-up.",
+        findings: "Symptoms generally declined over time, although many participants continued to report symptoms.",
+        limitations: "The study examined selected symptoms rather than a comprehensive standardized assessment of cognition or neurological function.",
         doi: "10.1093/cid/ciac732",
         url: "https://doi.org/10.1093/cid/ciac732",
         source: "Clinical Infectious Diseases"
     }
-
 ];
 
 
-/* =========================================
-   2. SELECT WEBSITE ELEMENTS
-========================================= */
+/* 2. SELECT HTML ELEMENTS */
 
-const studyList = document.getElementById("study-list");
-const searchInput = document.getElementById("study-search");
-const outcomeFilter = document.getElementById("outcome-filter");
-const typeFilter = document.getElementById("type-filter");
+const $ = id => document.getElementById(id);
 
-const studyCount = document.getElementById("study-count");
-const outcomeCount = document.getElementById("outcome-count");
-const yearCount = document.getElementById("year-count");
+const studyList = $("study-list");
+const searchInput = $("study-search");
+const outcomeFilter = $("outcome-filter");
+const typeFilter = $("type-filter");
 
-const resultsMessage = document.getElementById("results-message");
+const studyCount = $("study-count");
+const outcomeCount = $("outcome-count");
+const yearCount = $("year-count");
 
-const studyDialog = document.getElementById("study-dialog");
-const studyDetails = document.getElementById("study-details");
-const closeDialog = document.getElementById("close-dialog");
+const resultsMessage = $("results-message");
 
-const comparisonArea = document.getElementById("comparison-area");
-const clearComparisonButton = document.getElementById("clear-comparison");
+const studyDialog = $("study-dialog");
+const studyDetails = $("study-details");
+const closeDialog = $("close-dialog");
 
-const exportButton = document.getElementById("export-data");
+const comparisonArea = $("comparison-area");
+const clearComparisonButton = $("clear-comparison");
+
+const exportButton = $("export-data");
+
+const evidenceList = $("evidence-list");
+const submissionForm = $("study-submission-form");
+const submissionMessage = $("submission-message");
 
 
-/* =========================================
-   3. APPLICATION STATE
-========================================= */
+/* 3. APPLICATION STATE */
 
 let selectedStudies = [];
 
 
-/* =========================================
-   4. SAFE HTML TEXT
-========================================= */
+/* 4. SAFE TEXT */
 
 function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, character => {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        };
-
-        return entities[character];
-
-    });
-
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
 }
 
 
-/* =========================================
-   5. DATABASE STATISTICS
-========================================= */
+/* 5. STATISTICS */
 
 function updateStatistics() {
 
     studyCount.textContent = studies.length;
 
-    const categories = new Set();
+    const outcomes = new Set(
+        studies.flatMap(study => study.outcome)
+    );
 
-    studies.forEach(study => {
-
-        study.outcome.forEach(category => {
-            categories.add(category);
-        });
-
-    });
-
-    outcomeCount.textContent = categories.size;
+    outcomeCount.textContent = outcomes.size;
 
     const years = new Set(
         studies.map(study => study.year)
     );
 
     yearCount.textContent = years.size;
-
 }
 
 
-/* =========================================
-   6. DISPLAY STUDY CARDS
-========================================= */
+/* 6. STUDY CARDS */
 
 function displayStudies(records) {
 
     studyList.innerHTML = "";
 
-    if (records.length === 0) {
-
+    if (!records.length) {
         studyList.innerHTML = `
             <div class="empty-state">
                 <h3>No research records found.</h3>
-                <p>Try another search or change your filters.</p>
+                <p>Try changing your search or filters.</p>
             </div>
         `;
 
-        resultsMessage.textContent =
-            "0 research records found.";
-
+        resultsMessage.textContent = "0 records found.";
         return;
-
     }
 
     records.forEach(study => {
 
         const card = document.createElement("article");
-
         card.className = "study-card";
 
-        const tags = study.outcome.map(category => `
-            <span class="study-tag">
-                ${escapeHTML(category)}
-            </span>
+        const tags = study.outcome.map(item => `
+            <span class="study-tag">${escapeHTML(item)}</span>
         `).join("");
 
-        const isSelected =
-            selectedStudies.includes(study.id);
+        const selected = selectedStudies.includes(study.id);
 
         card.innerHTML = `
-
             <span class="study-year">
                 ${study.year} / ${escapeHTML(study.id)}
             </span>
@@ -253,64 +216,47 @@ function displayStudies(records) {
                 · ${escapeHTML(study.country)}
             </p>
 
-            <div class="study-tags">
-                ${tags}
-            </div>
+            <div class="study-tags">${tags}</div>
 
             <p>
-                <strong>Study design:</strong>
+                <strong>Design:</strong>
                 ${escapeHTML(study.design)}
             </p>
 
             <div class="study-actions">
-
-                <button
-                    type="button"
-                    data-action="details"
+                <button data-action="details"
                     data-id="${escapeHTML(study.id)}">
                     Explore study
                 </button>
 
-                <button
-                    type="button"
-                    data-action="compare"
+                <button data-action="compare"
                     data-id="${escapeHTML(study.id)}">
-                    ${isSelected
-                        ? "Remove comparison"
-                        : "Compare"}
+                    ${selected ? "Remove comparison" : "Compare"}
                 </button>
-
             </div>
-
         `;
 
         studyList.appendChild(card);
-
     });
 
     resultsMessage.textContent =
-        `Showing ${records.length} of ${studies.length} research records.`;
-
+        `Showing ${records.length} of ${studies.length} records.`;
 }
 
 
-/* =========================================
-   7. SEARCH AND FILTER
-========================================= */
+/* 7. SEARCH AND FILTER */
 
 function filterStudies() {
 
-    const query = searchInput.value
-        .trim()
-        .toLowerCase();
+    const query = searchInput.value.trim().toLowerCase();
 
-    const selectedOutcome = outcomeFilter.value;
-    const selectedType = typeFilter.value;
+    const outcome = outcomeFilter.value;
+    const type = typeFilter.value;
 
     const filtered = studies.filter(study => {
 
-        const searchableText = [
-
+        const searchable = [
+            study.id,
             study.title,
             study.authors,
             study.journal,
@@ -318,196 +264,159 @@ function filterStudies() {
             study.year,
             study.summary,
             study.findings,
-            study.id,
             study.outcome.join(" ")
-
         ].join(" ").toLowerCase();
 
-        const matchesSearch =
-            searchableText.includes(query);
-
-        const matchesOutcome =
-            selectedOutcome === "all" ||
-            study.outcome.includes(selectedOutcome);
-
-        const matchesType =
-            selectedType === "all" ||
-            study.type === selectedType;
-
         return (
-            matchesSearch &&
-            matchesOutcome &&
-            matchesType
+            searchable.includes(query) &&
+            (outcome === "all" || study.outcome.includes(outcome)) &&
+            (type === "all" || study.type === type)
         );
-
     });
 
     displayStudies(filtered);
-
 }
 
 
-/* =========================================
-   8. OPEN STUDY DETAILS
-========================================= */
+/* 8. STUDY DETAILS */
 
 function openStudyDetails(id) {
 
-    const study = studies.find(
-        item => item.id === id
-    );
+    const study = studies.find(item => item.id === id);
 
     if (!study) return;
 
     studyDetails.innerHTML = `
-
         <span class="study-year">
             ${study.year} / ${escapeHTML(study.id)}
         </span>
 
         <h2>${escapeHTML(study.title)}</h2>
 
-        <p>
-            <strong>Authors:</strong>
-            ${escapeHTML(study.authors)}
-        </p>
-
-        <p>
-            <strong>Journal:</strong>
-            ${escapeHTML(study.journal)}
-        </p>
-
-        <p>
-            <strong>Country:</strong>
-            ${escapeHTML(study.country)}
-        </p>
-
-        <p>
-            <strong>Study design:</strong>
-            ${escapeHTML(study.design)}
-        </p>
-
-        <p>
-            <strong>Follow-up:</strong>
-            ${escapeHTML(study.followUp)}
-        </p>
-
-        <p>
-            <strong>Population:</strong>
-            ${escapeHTML(study.population)}
-        </p>
+        <p><strong>Authors:</strong> ${escapeHTML(study.authors)}</p>
+        <p><strong>Journal:</strong> ${escapeHTML(study.journal)}</p>
+        <p><strong>Country:</strong> ${escapeHTML(study.country)}</p>
+        <p><strong>Design:</strong> ${escapeHTML(study.design)}</p>
+        <p><strong>Follow-up:</strong> ${escapeHTML(study.followUp)}</p>
+        <p><strong>Population:</strong> ${escapeHTML(study.population)}</p>
 
         <hr>
 
-        <p><strong>Study overview</strong></p>
-
+        <h3>Study overview</h3>
         <p>${escapeHTML(study.summary)}</p>
 
-        <p><strong>Reported findings</strong></p>
-
+        <h3>Reported findings</h3>
         <p>${escapeHTML(study.findings)}</p>
 
-        <p><strong>Limitations</strong></p>
-
+        <h3>Limitations</h3>
         <p>${escapeHTML(study.limitations)}</p>
 
-        <p>
-            <strong>DOI:</strong>
-            ${escapeHTML(study.doi)}
-        </p>
+        <p><strong>DOI:</strong> ${escapeHTML(study.doi)}</p>
 
-        <p>
-            <a
-                href="${escapeHTML(study.url)}"
-                target="_blank"
-                rel="noopener noreferrer">
-                Open original publication →
-            </a>
-        </p>
-
+        <a href="${escapeHTML(study.url)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Open original publication →
+        </a>
     `;
 
     studyDialog.showModal();
-
 }
 
 
-/* =========================================
-   9. CLOSE STUDY DETAILS
-========================================= */
+/* 9. EVIDENCE RECORDS */
 
-closeDialog.addEventListener("click", () => {
+function renderEvidenceRecords() {
 
-    studyDialog.close();
+    evidenceList.innerHTML = "";
 
+    studies.forEach(study => {
+
+        const record = document.createElement("article");
+        record.className = "evidence-card";
+
+        record.innerHTML = `
+            <span class="study-year">
+                ${study.year} / ${escapeHTML(study.id)}
+            </span>
+
+            <h3>${escapeHTML(study.title)}</h3>
+
+            <p>${escapeHTML(study.journal)}</p>
+
+            <p>
+                <strong>Country:</strong>
+                ${escapeHTML(study.country)}
+            </p>
+
+            <p>
+                <strong>Follow-up:</strong>
+                ${escapeHTML(study.followUp)}
+            </p>
+
+            <button type="button"
+                data-evidence-id="${escapeHTML(study.id)}">
+                View full record →
+            </button>
+        `;
+
+        evidenceList.appendChild(record);
+    });
+}
+
+evidenceList.addEventListener("click", event => {
+
+    const button = event.target.closest("[data-evidence-id]");
+
+    if (!button) return;
+
+    openStudyDetails(button.dataset.evidenceId);
 });
 
-studyDialog.addEventListener("click", event => {
 
-    if (event.target === studyDialog) {
-        studyDialog.close();
-    }
-
-});
-
-
-/* =========================================
-   10. STUDY COMPARISON
-========================================= */
+/* 10. COMPARISON */
 
 function toggleComparison(id) {
 
     if (selectedStudies.includes(id)) {
 
         selectedStudies = selectedStudies.filter(
-            selectedId => selectedId !== id
+            item => item !== id
         );
 
     } else {
 
         if (selectedStudies.length >= 3) {
-
-            alert(
-                "You can compare a maximum of 3 studies at once."
-            );
-
+            alert("Maximum three studies can be compared.");
             return;
-
         }
 
         selectedStudies.push(id);
-
     }
 
     renderComparison();
-
     filterStudies();
-
 }
 
 
 function renderComparison() {
 
-    if (selectedStudies.length === 0) {
-
+    if (!selectedStudies.length) {
         comparisonArea.innerHTML = `
             <p>
                 No studies selected yet. Choose studies
-                from the Research Atlas to begin.
+                from the Study Atlas to begin.
             </p>
         `;
-
         return;
-
     }
 
-    const selectedRecords = studies.filter(
+    const records = studies.filter(
         study => selectedStudies.includes(study.id)
     );
 
     const fields = [
-
-        ["Publication year", "year"],
+        ["Year", "year"],
         ["Authors", "authors"],
         ["Country", "country"],
         ["Journal", "journal"],
@@ -516,109 +425,193 @@ function renderComparison() {
         ["Population", "population"],
         ["Outcomes", "outcome"],
         ["Limitations", "limitations"]
-
     ];
 
-    let table = `
+    let html = `
+        <div class="comparison-scroll">
         <table class="comparison-table">
-
-            <thead>
-                <tr>
-                    <th>Research details</th>
+        <thead><tr><th>Research details</th>
     `;
 
-    selectedRecords.forEach(study => {
-
-        table += `
-            <th>${escapeHTML(study.id)}</th>
-        `;
-
+    records.forEach(study => {
+        html += `<th>${escapeHTML(study.id)}</th>`;
     });
 
-    table += `
-                </tr>
-            </thead>
-
-            <tbody>
-    `;
+    html += `</tr></thead><tbody>`;
 
     fields.forEach(([label, key]) => {
 
-        table += `
-            <tr>
-                <th>${escapeHTML(label)}</th>
-        `;
+        html += `<tr><th>${escapeHTML(label)}</th>`;
 
-        selectedRecords.forEach(study => {
+        records.forEach(study => {
 
             const value = Array.isArray(study[key])
                 ? study[key].join(", ")
                 : study[key];
 
-            table += `
-                <td>${escapeHTML(value)}</td>
-            `;
-
+            html += `<td>${escapeHTML(value)}</td>`;
         });
 
-        table += `</tr>`;
-
+        html += `</tr>`;
     });
 
-    table += `
-            </tbody>
-        </table>
-    `;
+    html += `</tbody></table></div>`;
 
-    comparisonArea.innerHTML = table;
-
+    comparisonArea.innerHTML = html;
 }
 
 
-/* =========================================
-   11. CLEAR COMPARISON
-========================================= */
+/* 11. DATA EXPLORER */
 
-clearComparisonButton.addEventListener("click", () => {
+function renderBarChart(elementId, data, emptyMessage) {
 
-    selectedStudies = [];
+    const container = $(elementId);
 
-    renderComparison();
+    if (!container) return;
 
-    filterStudies();
+    const entries = Object.entries(data);
 
-});
+    if (!entries.length) {
+        container.textContent = emptyMessage;
+        return;
+    }
+
+    const max = Math.max(...entries.map(item => item[1]), 1);
+
+    container.innerHTML = entries.map(([label, value]) => {
+
+        const width = (value / max) * 100;
+
+        return `
+            <div class="bar-row">
+                <div class="bar-label">
+                    <span>${escapeHTML(label)}</span>
+                    <strong>${value}</strong>
+                </div>
+
+                <div class="bar-track">
+                    <div class="bar-fill"
+                        style="width:${width}%"></div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
 
 
-/* =========================================
-   12. EXPORT RESEARCH DATABASE
-========================================= */
+function renderCharts() {
+
+    const years = {};
+    const outcomes = {};
+    const designs = {};
+    const followups = {};
+
+    studies.forEach(study => {
+
+        years[study.year] = (years[study.year] || 0) + 1;
+
+        study.outcome.forEach(outcome => {
+            outcomes[outcome] = (outcomes[outcome] || 0) + 1;
+        });
+
+        designs[study.design] = (designs[study.design] || 0) + 1;
+
+        followups[study.followUp] =
+            (followups[study.followUp] || 0) + 1;
+    });
+
+    renderBarChart("year-chart", years, "No year data.");
+    renderBarChart("outcome-chart", outcomes, "No outcome data.");
+    renderBarChart("design-chart", designs, "No design data.");
+    renderBarChart("followup-chart", followups, "No follow-up data.");
+}
+
+
+/* 12. GAP ATLAS */
+
+function renderGapAtlas() {
+
+    const grid = $("gap-grid");
+
+    if (!grid) return;
+
+    const categories = [
+        {
+            title: "Long-term trajectories",
+            description: "How consistently are neurological and cognitive outcomes tracked over extended periods?",
+            keyword: "follow-up"
+        },
+        {
+            title: "Cognitive assessment",
+            description: "Which standardized tools assess memory, attention and other cognitive functions?",
+            keyword: "cognitive"
+        },
+        {
+            title: "Population representation",
+            description: "Which countries and survivor populations appear in the included research?",
+            keyword: "population"
+        },
+        {
+            title: "Daily functioning",
+            description: "How are symptoms connected to daily functioning and quality of life?",
+            keyword: "functioning"
+        }
+    ];
+
+    grid.innerHTML = categories.map((item, index) => `
+        <article class="gap-card">
+            <span>0${index + 1}</span>
+            <h3>${escapeHTML(item.title)}</h3>
+            <p>${escapeHTML(item.description)}</p>
+            <small>QUESTION FOR INVESTIGATION</small>
+        </article>
+    `).join("");
+}
+
+
+/* 13. STUDY SUBMISSION */
+
+if (submissionForm) {
+
+    submissionForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        if (!submissionForm.reportValidity()) return;
+
+        const formData = new FormData(submissionForm);
+
+        const suggestion = {
+            title: formData.get("title"),
+            authors: formData.get("authors"),
+            year: formData.get("year"),
+            journal: formData.get("journal"),
+            doi: formData.get("doi"),
+            notes: formData.get("notes")
+        };
+
+        submissionMessage.textContent =
+            "Your suggestion has been recorded in this form session. It has NOT been sent to a server or added to the verified research database.";
+
+        console.info("AFTERWARD study suggestion:", suggestion);
+
+        submissionForm.reset();
+    });
+}
+
+
+/* 14. CSV EXPORT */
 
 function exportResearchData() {
 
     const headers = [
-
-        "ID",
-        "Title",
-        "Year",
-        "Authors",
-        "Journal",
-        "Country",
-        "Outcomes",
-        "Study Type",
-        "Study Design",
-        "Follow-up",
-        "Population",
-        "Summary",
-        "Findings",
-        "Limitations",
-        "DOI",
-        "Publication URL"
-
+        "ID", "Title", "Year", "Authors", "Journal",
+        "Country", "Outcomes", "Study Type", "Study Design",
+        "Follow-up", "Population", "Summary", "Findings",
+        "Limitations", "DOI", "Publication URL"
     ];
 
     const rows = studies.map(study => [
-
         study.id,
         study.title,
         study.year,
@@ -635,23 +628,14 @@ function exportResearchData() {
         study.limitations,
         study.doi,
         study.url
-
     ]);
 
-    function csvEscape(value) {
-
-        return `"${String(value).replace(/"/g, '""')}"`;
-
-    }
+    const csvEscape = value =>
+        `"${String(value).replace(/"/g, '""')}"`;
 
     const csv = [
-
         headers.map(csvEscape).join(","),
-
-        ...rows.map(row =>
-            row.map(csvEscape).join(",")
-        )
-
+        ...rows.map(row => row.map(csvEscape).join(","))
     ].join("\n");
 
     const blob = new Blob(
@@ -660,87 +644,69 @@ function exportResearchData() {
     );
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
 
     link.href = url;
-
-    link.download =
-        "AFTERWARD_Ebola_Research_Atlas.csv";
+    link.download = "AFTERWARD_Research_Atlas.csv";
 
     document.body.appendChild(link);
-
     link.click();
-
     link.remove();
 
     URL.revokeObjectURL(url);
-
 }
 
 
-/* =========================================
-   13. EVENT LISTENERS
-========================================= */
+/* 15. EVENT LISTENERS */
 
-searchInput.addEventListener(
-    "input",
-    filterStudies
-);
+closeDialog.addEventListener("click", () => {
+    studyDialog.close();
+});
 
-outcomeFilter.addEventListener(
-    "change",
-    filterStudies
-);
+studyDialog.addEventListener("click", event => {
+    if (event.target === studyDialog) {
+        studyDialog.close();
+    }
+});
 
-typeFilter.addEventListener(
-    "change",
-    filterStudies
-);
+clearComparisonButton.addEventListener("click", () => {
+    selectedStudies = [];
+    renderComparison();
+    filterStudies();
+});
 
-exportButton.addEventListener(
-    "click",
-    exportResearchData
-);
+searchInput.addEventListener("input", filterStudies);
+outcomeFilter.addEventListener("change", filterStudies);
+typeFilter.addEventListener("change", filterStudies);
 
+exportButton.addEventListener("click", exportResearchData);
 
 studyList.addEventListener("click", event => {
 
-    const button = event.target.closest(
-        "button[data-action]"
-    );
+    const button = event.target.closest("button[data-action]");
 
     if (!button) return;
 
-    const id = button.dataset.id;
-    const action = button.dataset.action;
-
-    if (action === "details") {
-
-        openStudyDetails(id);
-
+    if (button.dataset.action === "details") {
+        openStudyDetails(button.dataset.id);
     }
 
-    if (action === "compare") {
-
-        toggleComparison(id);
-
+    if (button.dataset.action === "compare") {
+        toggleComparison(button.dataset.id);
     }
-
 });
 
 
-/* =========================================
-   14. INITIALIZE APPLICATION
-========================================= */
+/* 16. INITIALIZE */
 
 function initializeAtlas() {
 
     updateStatistics();
-
     displayStudies(studies);
-
     renderComparison();
+    renderEvidenceRecords();
+    renderCharts();
+    renderGapAtlas();
 
 }
 
