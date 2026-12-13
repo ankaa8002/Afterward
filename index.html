@@ -11,970 +11,540 @@
 
   <title>AFTERWARD — The Uncharted Neurology of Recovery</title>
 
-  <link rel="stylesheet" href="Style.css">
-  <script src="App.js" defer></script>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="app.js" defer></script>
 </head>
 
 <body>
 
-  <!-- =====================================
-       NAVIGATION
-  ====================================== -->
+<header class="navbar">
+  <a href="#home" class="logo">AFTER<span>WARD</span></a>
 
-  <header class="site-header">
-    <nav class="navbar" aria-label="Main navigation">
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#atlas">STUDY ATLAS</a>
+    <a href="#gaps">GAP ATLAS</a>
+    <a href="#comparison">COMPARE</a>
+    <a href="#explorer">DATA</a>
+    <a href="#methodology">METHOD</a>
+  </nav>
+</header>
 
-      <a href="#home" class="logo">AFTERWARD<span>.</span></a>
+<main>
 
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Navigation menu"
-        onclick="document.querySelector('.nav-links').classList.toggle('active')">
-        ☰
-      </button>
+<!-- HERO -->
 
-      <div class="nav-links">
-        <a href="#about">ABOUT</a>
-        <a href="#atlas">RESEARCH ATLAS</a>
-        <a href="#gaps">GAP ATLAS</a>
-        <a href="#comparison">COMPARE</a>
-        <a href="#evidence">EVIDENCE</a>
-        <a href="#submit-study">CONTRIBUTE</a>
-      </div>
+<section class="hero" id="home">
 
-    </nav>
-  </header>
+  <div class="hero-visual">
+    <div class="orbit"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="orbit orbit-three"></div>
+    <div class="core"></div>
+  </div>
 
+  <div class="hero-content">
 
-  <main>
+    <p class="eyebrow">A RESEARCH GAP ATLAS · EBOLA VIRUS DISEASE</p>
 
-    <!-- =====================================
-         HERO
-    ====================================== -->
+    <h1>AFTER<span>WARD</span></h1>
 
-    <section id="home" class="hero">
+    <h2>The Uncharted Neurology of Recovery.</h2>
 
-      <div class="hero-content">
-
-        <span class="eyebrow">
-          BEYOND THE OUTBREAK
-        </span>
-
-        <h1>
-          AFTERWARD<span>.</span>
-        </h1>
-
-        <h2>
-          The Uncharted Neurology of Recovery.
-        </h2>
-
-        <p class="hero-description">
-          A research-gap atlas exploring long-term neurological
-          and cognitive outcomes among Ebola virus disease survivors.
-        </p>
-
-        <p class="hero-statement">
-          UNKNOWN <span>≠</span> ZERO.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#atlas" class="primary-button">
-            EXPLORE THE EVIDENCE →
-          </a>
-
-          <a href="#about" class="secondary-button">
-            UNDERSTAND THE PROJECT
-          </a>
-        </div>
-
-      </div>
-
-      <div class="hero-footer">
-        <span>RESEARCH · RECOVERY · WHAT REMAINS UNKNOWN</span>
-        <span>01 / AFTERWARD</span>
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         ABOUT
-    ====================================== -->
-
-    <section id="about" class="section about-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">01 — THE QUESTION</span>
-        <h2>What happens after recovery?</h2>
-      </div>
-
-      <div class="about-content">
-
-        <div class="about-main">
-          <p class="large-text">
-            When an Ebola outbreak ends, the challenges facing
-            survivors do not necessarily end with it.
-          </p>
-
-          <p>
-            Research has documented neurological, cognitive and
-            other long-term health outcomes among Ebola survivors.
-            However, evidence is distributed across studies,
-            populations, methods and follow-up periods.
-          </p>
-
-          <p>
-            AFTERWARD brings this evidence together to make
-            research findings easier to explore and research
-            limitations easier to identify.
-          </p>
-        </div>
-
-        <div class="about-highlight">
-          <span class="eyebrow">THE CENTRAL IDEA</span>
-          <h3>
-            The absence of evidence is not evidence of absence.
-          </h3>
-          <p>
-            An outcome that was not assessed, not reported or
-            insufficiently described should not be mistaken
-            for an outcome that does not exist.
-          </p>
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         RESEARCH ATLAS
-    ====================================== -->
-
-    <section id="atlas" class="section atlas-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">02 — EXPLORE THE EVIDENCE</span>
-        <h2>The Research Atlas</h2>
-
-        <p>
-          Search and explore research records relating to
-          long-term outcomes among Ebola survivors.
-        </p>
-      </div>
-
-
-      <!-- STATISTICS -->
-
-      <div class="stats-grid">
-
-        <article class="stat-card">
-          <span class="stat-number" id="study-count">0</span>
-          <span class="stat-label">STUDIES IN DATASET</span>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-number" id="outcome-count">0</span>
-          <span class="stat-label">OUTCOME CATEGORIES</span>
-        </article>
-
-        <article class="stat-card">
-          <span class="stat-number" id="year-count">0</span>
-          <span class="stat-label">PUBLICATION YEARS</span>
-        </article>
-
-      </div>
-
-
-      <!-- SEARCH -->
-
-      <div class="search-panel">
-
-        <label for="study-search">
-          SEARCH THE RESEARCH DATABASE
-        </label>
-
-        <input
-          type="search"
-          id="study-search"
-          placeholder="Search title, author, country, outcome, year..."
-          autocomplete="off"
-        >
-
-        <div class="filter-grid">
-
-          <div>
-            <label for="outcome-filter">OUTCOME</label>
-
-            <select id="outcome-filter">
-              <option value="">All outcomes</option>
-              <option value="neurological">Neurological</option>
-              <option value="cognitive">Cognitive</option>
-              <option value="memory">Memory</option>
-              <option value="hearing">Hearing</option>
-              <option value="vision">Vision</option>
-              <option value="mental health">Mental health</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="type-filter">STUDY DESIGN</label>
-
-            <select id="type-filter">
-              <option value="">All study designs</option>
-              <option value="cohort">Cohort</option>
-              <option value="cross-sectional">Cross-sectional</option>
-              <option value="case-control">Case-control</option>
-              <option value="clinical">Clinical</option>
-              <option value="longitudinal">Longitudinal</option>
-            </select>
-          </div>
-
-        </div>
-
-        <p id="results-message" aria-live="polite">
-          Loading research records...
-        </p>
-
-      </div>
-
-
-      <!-- STUDY CARDS -->
-
-      <div id="study-list" class="study-grid">
-
-        <article class="study-card">
-          <p>Loading research database...</p>
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         GAP ATLAS
-    ====================================== -->
-
-    <section id="gaps" class="section gap-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">03 — WHAT REMAINS UNKNOWN</span>
-        <h2>The Gap Atlas</h2>
-
-        <p>
-          Not every outcome has the same evidence status.
-          Distinguishing these categories is essential
-          to understanding research gaps.
-        </p>
-      </div>
-
-      <div class="gap-introduction">
-        <p>
-          Explore how outcomes are classified in the
-          available research records.
-        </p>
-      </div>
-
-      <div id="gap-grid" class="gap-grid">
-
-        <article class="gap-card">
-          <h3>Loading classifications...</h3>
-        </article>
-
-      </div>
-
-      <p class="method-note">
-        These counts describe classifications recorded in the
-        dataset. They do not establish the true prevalence of
-        neurological or cognitive outcomes.
-      </p>
-
-    </section>
-
-
-    <!-- =====================================
-         STUDY COMPARISON
-    ====================================== -->
-
-    <section id="comparison" class="section comparison-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">04 — LOOK CLOSER</span>
-        <h2>Study Comparison</h2>
-
-        <p>
-          Compare research populations, study designs,
-          follow-up periods, findings and limitations.
-        </p>
-      </div>
-
-      <div class="comparison-controls">
-
-        <p id="comparison-area" aria-live="polite">
-          Select studies from the Research Atlas to compare them.
-        </p>
-
-        <button
-          type="button"
-          id="clear-comparison"
-          class="secondary-button">
-          CLEAR COMPARISON
-        </button>
-
-      </div>
-
-      <div class="table-container">
-
-        <table id="comparison-table">
-
-          <thead>
-            <tr>
-              <th>RESEARCH DIMENSION</th>
-              <th>SELECTED STUDIES</th>
-            </tr>
-          </thead>
-
-          <tbody id="comparison-table-body">
-
-            <tr>
-              <td colspan="6">
-                No studies selected yet.
-              </td>
-            </tr>
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-      <p class="method-note">
-        Comparisons reflect information available in the
-        records. Missing information should not be interpreted
-        as proof that an outcome was not studied.
-      </p>
-
-    </section>
-
-
-    <!-- =====================================
-         DATA EXPLORER
-    ====================================== -->
-
-    <section id="data-explorer" class="section explorer-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">05 — PATTERNS IN THE EVIDENCE</span>
-        <h2>Data Explorer</h2>
-
-        <p>
-          Explore how the available research is distributed
-          across publication years, outcomes, study designs
-          and follow-up periods.
-        </p>
-      </div>
-
-      <div class="chart-grid">
-
-        <article class="chart-card">
-          <h3>Publications by year</h3>
-          <div id="year-chart" class="chart-content">
-            Loading...
-          </div>
-        </article>
-
-        <article class="chart-card">
-          <h3>Reported outcomes</h3>
-          <div id="outcome-chart" class="chart-content">
-            Loading...
-          </div>
-        </article>
-
-        <article class="chart-card">
-          <h3>Study designs</h3>
-          <div id="design-chart" class="chart-content">
-            Loading...
-          </div>
-        </article>
-
-        <article class="chart-card">
-          <h3>Follow-up periods</h3>
-          <div id="followup-chart" class="chart-content">
-            Loading...
-          </div>
-        </article>
-
-      </div>
-
-      <p class="method-note">
-        Visualizations summarize the verified dataset only.
-        They represent the records included in this atlas,
-        not every study conducted on Ebola survivors.
-      </p>
-
-    </section>
-
-
-    <!-- =====================================
-         EVIDENCE RECORDS
-    ====================================== -->
-
-    <section id="evidence" class="section evidence-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">06 — THE RECORDS</span>
-        <h2>Evidence Records</h2>
-
-        <p>
-          Explore the individual records included in AFTERWARD,
-          including submitted records awaiting verification.
-        </p>
-      </div>
-
-      <div id="evidence-list" class="evidence-grid">
-
-        <article class="evidence-card">
-          <p>Loading evidence records...</p>
-        </article>
-
-      </div>
-
-      <div class="export-panel">
-
-        <div>
-          <h3>Take the evidence with you.</h3>
-          <p>
-            Export the currently loaded records for further review.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          id="export-data"
-          class="primary-button">
-          EXPORT JSON + CSV ↓
-        </button>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         ADD A STUDY
-    ====================================== -->
-
-    <section id="submit-study" class="section submit-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">07 — CONTRIBUTE TO THE ATLAS</span>
-        <h2>Add a Study.</h2>
-
-        <p>
-          Help identify research that may contribute to
-          understanding long-term outcomes among Ebola survivors.
-        </p>
-      </div>
-
-      <div class="submission-layout">
-
-        <div class="submission-information">
-
-          <span class="eyebrow">CONTRIBUTION GUIDELINES</span>
-
-          <h3>
-            Every research record deserves careful examination.
-          </h3>
-
-          <p>
-            Submit publication details and available study
-            information. Your submission will be stored as
-            an unverified draft until independently reviewed.
-          </p>
-
-          <div class="submission-rule">
-            <span>01</span>
-            <div>
-              <strong>Provide publication details</strong>
-              <p>Include the title, authors and publication year.</p>
-            </div>
-          </div>
-
-          <div class="submission-rule">
-            <span>02</span>
-            <div>
-              <strong>Describe the research</strong>
-              <p>Provide population, design, follow-up and outcomes where available.</p>
-            </div>
-          </div>
-
-          <div class="submission-rule">
-            <span>03</span>
-            <div>
-              <strong>Verification matters</strong>
-              <p>Submitted records are not automatically accepted as verified evidence.</p>
-            </div>
-          </div>
-
-          <div class="verification-notice">
-            <strong>IMPORTANT</strong>
-            <p>
-              A submitted outcome does not prove that the
-              publication explicitly assessed it. Outcome
-              assessment classifications require evidence
-              from the original source.
-            </p>
-          </div>
-
-        </div>
-
-
-        <!-- ACTUAL WORKING FORM -->
-
-        <div class="submission-form-container">
-
-          <form id="study-form">
-
-            <div class="form-heading">
-              <span class="eyebrow">NEW EVIDENCE RECORD</span>
-              <h3>Study submission</h3>
-              <p>Fields marked * are required.</p>
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-title">
-                STUDY TITLE *
-              </label>
-
-              <input
-                type="text"
-                id="new-title"
-                name="title"
-                placeholder="Enter the full publication title"
-                required
-                maxlength="500"
-              >
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-authors">
-                AUTHORS *
-              </label>
-
-              <input
-                type="text"
-                id="new-authors"
-                name="authors"
-                placeholder="Enter author names"
-                required
-                maxlength="500"
-              >
-
-            </div>
-
-
-            <div class="form-grid">
-
-              <div class="form-group">
-
-                <label for="new-year">
-                  PUBLICATION YEAR *
-                </label>
-
-                <input
-                  type="number"
-                  id="new-year"
-                  name="year"
-                  min="1900"
-                  max="2026"
-                  placeholder="e.g. 2022"
-                  required
-                >
-
-              </div>
-
-              <div class="form-group">
-
-                <label for="new-country">
-                  COUNTRY
-                </label>
-
-                <input
-                  type="text"
-                  id="new-country"
-                  name="country"
-                  placeholder="e.g. Sierra Leone"
-                >
-
-              </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-journal">
-                JOURNAL / PUBLICATION
-              </label>
-
-              <input
-                type="text"
-                id="new-journal"
-                name="journal"
-                placeholder="Journal or publication name"
-              >
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-design">
-                STUDY DESIGN
-              </label>
-
-              <select id="new-design" name="design">
-                <option value="">Select study design</option>
-                <option value="Prospective cohort">Prospective cohort</option>
-                <option value="Retrospective cohort">Retrospective cohort</option>
-                <option value="Cross-sectional">Cross-sectional</option>
-                <option value="Case-control">Case-control</option>
-                <option value="Longitudinal">Longitudinal</option>
-                <option value="Clinical study">Clinical study</option>
-                <option value="Qualitative">Qualitative</option>
-                <option value="Other">Other / not specified</option>
-              </select>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-population">
-                STUDY POPULATION
-              </label>
-
-              <textarea
-                id="new-population"
-                name="population"
-                rows="2"
-                placeholder="Describe the population studied">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-grid">
-
-              <div class="form-group">
-
-                <label for="new-sample">
-                  SAMPLE SIZE
-                </label>
-
-                <input
-                  type="text"
-                  id="new-sample"
-                  name="sampleSize"
-                  placeholder="e.g. 120 participants"
-                >
-
-              </div>
-
-              <div class="form-group">
-
-                <label for="new-followup">
-                  FOLLOW-UP PERIOD
-                </label>
-
-                <input
-                  type="text"
-                  id="new-followup"
-                  name="followUp"
-                  placeholder="e.g. 12 months"
-                >
-
-              </div>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-outcomes">
-                OUTCOMES REPORTED
-              </label>
-
-              <input
-                type="text"
-                id="new-outcomes"
-                name="outcomes"
-                placeholder="e.g. memory, hearing, neurological symptoms"
-              >
-
-              <small>
-                Separate multiple outcomes with commas.
-              </small>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-summary">
-                STUDY SUMMARY
-              </label>
-
-              <textarea
-                id="new-summary"
-                name="summary"
-                rows="3"
-                placeholder="Briefly describe the study">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-findings">
-                REPORTED FINDINGS
-              </label>
-
-              <textarea
-                id="new-findings"
-                name="findings"
-                rows="3"
-                placeholder="Enter findings as reported by the publication">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-limitations">
-                STUDY LIMITATIONS
-              </label>
-
-              <textarea
-                id="new-limitations"
-                name="limitations"
-                rows="3"
-                placeholder="Describe limitations reported or identified in the study">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-doi">
-                DOI OR PUBLICATION URL
-              </label>
-
-              <input
-                type="text"
-                id="new-doi"
-                name="doi"
-                placeholder="https://doi.org/... or DOI"
-              >
-
-            </div>
-
-
-            <div class="form-group">
-
-              <label for="new-notes">
-                ADDITIONAL NOTES
-              </label>
-
-              <textarea
-                id="new-notes"
-                name="notes"
-                rows="3"
-                placeholder="Additional information or comments">
-              </textarea>
-
-            </div>
-
-
-            <div class="form-notice">
-              Your submission will be labelled UNVERIFIED.
-              It will not automatically become part of the
-              verified research dataset.
-            </div>
-
-
-            <button
-              type="submit"
-              class="primary-button submit-button">
-              SUBMIT STUDY →
-            </button>
-
-
-            <p
-              id="submission-message"
-              class="submission-message"
-              role="status"
-              aria-live="polite">
-            </p>
-
-          </form>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
-         METHODOLOGY
-    ====================================== -->
-
-    <section id="methodology" class="section methodology-section">
-
-      <div class="section-heading">
-        <span class="eyebrow">08 — HOW TO READ THE ATLAS</span>
-        <h2>Methodology & Integrity</h2>
-      </div>
-
-      <div class="methodology-grid">
-
-        <article class="method-card">
-          <span class="eyebrow">01</span>
-          <h3>Evidence is not exhaustive</h3>
-          <p>
-            The atlas organizes available research records.
-            It should not be interpreted as a complete
-            systematic review of all published literature.
-          </p>
-        </article>
-
-        <article class="method-card">
-          <span class="eyebrow">02</span>
-          <h3>Missing is not negative</h3>
-          <p>
-            Not reported, not assessed and unclear are
-            different evidence states. They must not be
-            treated as interchangeable.
-          </p>
-        </article>
-
-        <article class="method-card">
-          <span class="eyebrow">03</span>
-          <h3>Verification is essential</h3>
-          <p>
-            User-submitted records remain unverified until
-            checked against the original publication.
-          </p>
-        </article>
-
-        <article class="method-card">
-          <span class="eyebrow">04</span>
-          <h3>Research gaps need context</h3>
-          <p>
-            A lack of recorded evidence does not establish
-            that an outcome is absent or that no research
-            has ever examined it.
-          </p>
-        </article>
-
-      </div>
-
-      <div class="closing-statement">
-        <span class="eyebrow">AFTER THE OUTBREAK</span>
-        <h2>
-          Recovery deserves to be studied.
-        </h2>
-        <p>UNKNOWN ≠ ZERO.</p>
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- =====================================
-       STUDY DETAILS DIALOG
-  ====================================== -->
-
-  <dialog id="study-dialog" class="study-dialog">
-
-    <div class="dialog-header">
-
-      <span class="eyebrow">RESEARCH RECORD</span>
-
-      <button
-        type="button"
-        id="close-dialog"
-        class="dialog-close"
-        aria-label="Close study details">
-        ✕
-      </button>
-
-    </div>
-
-    <div id="study-details" class="study-details-content">
-    </div>
-
-  </dialog>
-
-
-  <!-- =====================================
-       FOOTER
-  ====================================== -->
-
-  <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <a href="#home" class="logo">AFTERWARD<span>.</span></a>
-
-      <p>
-        The Uncharted Neurology of Recovery.
-      </p>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <span>
-        A research-gap atlas for long-term outcomes
-        among Ebola virus disease survivors.
-      </span>
-
-      <a href="#home">BACK TO TOP ↑</a>
-
-    </div>
-
-    <p class="footer-disclaimer">
-      This project is an educational research exploration
-      and is not a clinical diagnostic or medical advice tool.
+    <p class="hero-description">
+      When an outbreak ends, recovery does not necessarily end with it.
+      Explore the scientific evidence surrounding long-term neurological
+      and cognitive outcomes among Ebola virus disease survivors.
     </p>
 
-  </footer>
+    <p class="manifesto">UNKNOWN ≠ ZERO.</p>
+
+    <div class="hero-actions">
+      <a href="#atlas" class="primary-button">EXPLORE THE RESEARCH</a>
+      <a href="#about" class="secondary-button">WHY AFTERWARD?</a>
+    </div>
+
+    <p class="hero-footnote">
+      THE RESEARCH · EXPLORE · COMPARE · IDENTIFY WHAT REMAINS UNKNOWN
+    </p>
+
+  </div>
+</section>
 
 
-  <!-- =====================================
-       NAVIGATION SCRIPT
-  ====================================== -->
+<!-- ABOUT -->
 
-  <script>
-    document.querySelectorAll(".nav-links a").forEach(link => {
-      link.addEventListener("click", () => {
-        document.querySelector(".nav-links")?.classList.remove("active");
-      });
-    });
-  </script>
+<section id="about">
+
+  <p class="eyebrow">01 / THE BLIND SPOT</p>
+
+  <h2>What happens after recovery?</h2>
+
+  <p class="section-intro">
+    Outbreak response often focuses on controlling infection and
+    saving lives. But what happens to survivors after the headlines
+    disappear?
+  </p>
+
+  <div class="about-grid">
+
+    <article class="principle-card">
+      <p class="eyebrow">THE PROBLEM</p>
+      <h3>The overlooked aftermath</h3>
+      <p>
+        Survivors may experience health challenges long after
+        an outbreak. Understanding these outcomes requires
+        careful long-term research and follow-up.
+      </p>
+    </article>
+
+    <article class="principle-card">
+      <p class="eyebrow">OUR APPROACH</p>
+      <h3>Making evidence visible</h3>
+      <p>
+        AFTERWARD organizes available research, explores
+        differences between studies and identifies areas
+        where evidence remains limited or unclear.
+      </p>
+    </article>
+
+    <article class="principle-card">
+      <p class="eyebrow">01 — ORGANIZE</p>
+      <h3>Bring evidence together</h3>
+      <p>Make scattered research easier to discover and inspect.</p>
+    </article>
+
+    <article class="principle-card">
+      <p class="eyebrow">02 — EXPLORE</p>
+      <h3>Understand the evidence</h3>
+      <p>Compare populations, study designs and outcomes assessed.</p>
+    </article>
+
+    <article class="principle-card">
+      <p class="eyebrow">03 — IDENTIFY</p>
+      <h3>See what remains unknown</h3>
+      <p>Distinguish missing information from genuine negative findings.</p>
+    </article>
+
+  </div>
+
+  <div class="gap-disclaimer">
+    <strong>Unknown ≠ Zero.</strong>
+    An outcome that was not assessed or not reported cannot
+    automatically be interpreted as absent.
+  </div>
+
+</section>
+
+
+<!-- RESEARCH ATLAS -->
+
+<section id="atlas">
+
+  <p class="eyebrow">02 / THE EVIDENCE</p>
+
+  <h2>The Research Atlas</h2>
+
+  <p class="section-intro">
+    Explore the available research on neurological and cognitive
+    outcomes among Ebola virus disease survivors.
+  </p>
+
+  <div class="stats-grid">
+
+    <article class="stat-card">
+      <span id="study-count">—</span>
+      <p>Studies in the dataset</p>
+    </article>
+
+    <article class="stat-card">
+      <span id="outcome-count">—</span>
+      <p>Outcome categories represented</p>
+    </article>
+
+    <article class="stat-card">
+      <span id="year-count">—</span>
+      <p>Publication years represented</p>
+    </article>
+
+  </div>
+
+  <div class="filter-panel">
+
+    <input
+      type="search"
+      id="study-search"
+      placeholder="Search studies, authors, countries..."
+      aria-label="Search studies"
+    >
+
+    <select id="outcome-filter" aria-label="Filter by outcome">
+      <option value="">All outcomes</option>
+      <option value="neurological">Neurological</option>
+      <option value="cognitive">Cognitive</option>
+      <option value="mental health">Mental health</option>
+    </select>
+
+    <select id="type-filter" aria-label="Filter by study design">
+      <option value="">All study designs</option>
+      <option value="cohort">Cohort</option>
+      <option value="cross-sectional">Cross-sectional</option>
+      <option value="review">Review</option>
+    </select>
+
+  </div>
+
+  <p id="results-message" aria-live="polite">
+    Loading research records...
+  </p>
+
+  <div id="study-list">
+    <!-- Study cards generated by app.js -->
+  </div>
+
+  <p class="small-note">
+    Each study should be inspected individually. Differences in
+    methodology and population can affect the interpretation
+    of findings.
+  </p>
+
+</section>
+
+
+<!-- GAP ATLAS -->
+
+<section id="gaps">
+
+  <p class="eyebrow">03 / THE UNKNOWN</p>
+
+  <h2>The Gap Atlas</h2>
+
+  <p class="section-intro">
+    Not every missing result means the same thing. Explore the
+    distinction between outcomes that were studied, not assessed,
+    not reported or unclear.
+  </p>
+
+  <div class="gap-grid" id="gap-grid">
+
+    <article class="gap-card">
+      <h3>Studied</h3>
+      <p>Outcomes explicitly assessed in the available records.</p>
+      <span class="tag">EVIDENCE PRESENT</span>
+    </article>
+
+    <article class="gap-card">
+      <h3>Not Assessed</h3>
+      <p>The study did not evaluate the specified outcome.</p>
+      <span class="tag">ASSESSMENT ABSENT</span>
+    </article>
+
+    <article class="gap-card">
+      <h3>Not Reported</h3>
+      <p>The available publication does not report the information.</p>
+      <span class="tag">INFORMATION MISSING</span>
+    </article>
+
+    <article class="gap-card">
+      <h3>Unclear</h3>
+      <p>The available information is insufficient to classify the outcome.</p>
+      <span class="tag">UNCERTAIN</span>
+    </article>
+
+  </div>
+
+  <div class="gap-disclaimer">
+    These classifications describe the information available
+    in the included records. They do not prove that no research
+    exists elsewhere.
+  </div>
+
+</section>
+
+
+<!-- COMPARISON -->
+
+<section id="comparison">
+
+  <p class="eyebrow">04 / SIDE BY SIDE</p>
+
+  <h2>Study Comparison</h2>
+
+  <p class="section-intro">
+    Research findings become more meaningful when their
+    populations, methods and limitations are considered together.
+  </p>
+
+  <div id="comparison-area">
+    <p class="small-note">
+      Select studies from the Research Atlas to compare them.
+    </p>
+  </div>
+
+  <button id="clear-comparison" type="button">
+    CLEAR COMPARISON
+  </button>
+
+  <div class="comparison-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Study</th>
+          <th>Population</th>
+          <th>Sample size</th>
+          <th>Design</th>
+          <th>Follow-up</th>
+          <th>Outcomes</th>
+        </tr>
+      </thead>
+      <tbody id="comparison-table-body">
+      </tbody>
+    </table>
+  </div>
+
+  <p class="small-note">
+    Different populations and methodologies should not be
+    treated as directly interchangeable.
+  </p>
+
+</section>
+
+
+<!-- DATA EXPLORER -->
+
+<section id="explorer">
+
+  <p class="eyebrow">05 / THE PATTERNS</p>
+
+  <h2>Data Explorer</h2>
+
+  <p class="section-intro">
+    Explore patterns across the records currently included
+    in the AFTERWARD dataset.
+  </p>
+
+  <div class="chart-grid">
+
+    <article class="chart-card">
+      <h3>Publications over time</h3>
+      <div id="year-chart" class="chart-container"></div>
+    </article>
+
+    <article class="chart-card">
+      <h3>Outcome coverage</h3>
+      <div id="outcome-chart" class="chart-container"></div>
+    </article>
+
+    <article class="chart-card">
+      <h3>Study designs</h3>
+      <div id="design-chart" class="chart-container"></div>
+    </article>
+
+    <article class="chart-card">
+      <h3>Follow-up duration</h3>
+      <div id="followup-chart" class="chart-container"></div>
+    </article>
+
+  </div>
+
+  <div class="hero-actions">
+    <button id="export-data" type="button">EXPORT DATA</button>
+  </div>
+
+  <p class="small-note">
+    Charts represent the records included in this dataset,
+    not the total global body of Ebola survivor research.
+  </p>
+
+</section>
+
+
+<!-- EVIDENCE RECORDS -->
+
+<section id="records">
+
+  <p class="eyebrow">06 / THE SOURCES</p>
+
+  <h2>Evidence Records</h2>
+
+  <p class="section-intro">
+    Inspect individual research records, publication details,
+    findings and limitations.
+  </p>
+
+  <div class="evidence-grid" id="evidence-list">
+    <!-- Evidence records generated by app.js -->
+  </div>
+
+</section>
+
+
+<!-- ADD A STUDY -->
+
+<section id="submit-study">
+
+  <p class="eyebrow">07 / CONTRIBUTE</p>
+
+  <h2>Add a Study</h2>
+
+  <p class="section-intro">
+    Found a potentially relevant publication? Create a draft
+    record for later verification.
+  </p>
+
+  <form id="study-form">
+
+    <label for="new-title">Study title</label>
+    <input id="new-title" name="title" required>
+
+    <label for="new-authors">Authors</label>
+    <input id="new-authors" name="authors" required>
+
+    <label for="new-year">Publication year</label>
+    <input
+      id="new-year"
+      name="year"
+      type="number"
+      min="1900"
+      max="2100"
+      required
+    >
+
+    <label for="new-country">Country</label>
+    <input id="new-country" name="country">
+
+    <label for="new-design">Study design</label>
+    <input id="new-design" name="design">
+
+    <label for="new-doi">DOI or publication URL</label>
+    <input id="new-doi" name="doi" type="text">
+
+    <label for="new-notes">Additional notes</label>
+    <textarea id="new-notes" name="notes"></textarea>
+
+    <button type="submit">GENERATE DRAFT RECORD</button>
+
+  </form>
+
+  <p id="submission-message" aria-live="polite"></p>
+
+  <p class="small-note">
+    Submitted records are drafts only. They must be checked
+    against the original publication before being added to
+    the verified research dataset.
+  </p>
+
+</section>
+
+
+<!-- METHODOLOGY -->
+
+<section id="methodology">
+
+  <p class="eyebrow">08 / TRANSPARENCY</p>
+
+  <h2>Methodology & Limitations</h2>
+
+  <div class="about-grid">
+
+    <article class="principle-card">
+      <h3>Evidence organization</h3>
+      <p>
+        AFTERWARD organizes research records to make their
+        characteristics and reported findings easier to inspect.
+      </p>
+    </article>
+
+    <article class="principle-card">
+      <h3>Classification</h3>
+      <p>
+        Outcome classifications distinguish what was studied
+        from what was not assessed, not reported or unclear.
+      </p>
+    </article>
+
+    <article class="principle-card">
+      <h3>Interpretation</h3>
+      <p>
+        Study designs, sample sizes, populations and follow-up
+        periods influence what conclusions can reasonably be drawn.
+      </p>
+    </article>
+
+    <article class="principle-card">
+      <h3>Limitations</h3>
+      <p>
+        The included dataset may not represent all published
+        or unpublished research worldwide.
+      </p>
+    </article>
+
+  </div>
+
+  <div class="gap-disclaimer">
+    AFTERWARD is a research-organization and gap-mapping tool.
+    It is not a diagnostic system, clinical decision tool
+    or source of medical advice.
+  </div>
+
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="closing-section">
+
+  <p class="eyebrow">BEYOND THE OUTBREAK</p>
+
+  <h2>Recovery deserves<br>to be understood.</h2>
+
+  <p class="manifesto">UNKNOWN ≠ ZERO.</p>
+
+  <a href="#home" class="primary-button">RETURN TO THE BEGINNING</a>
+
+</section>
+
+</main>
+
+
+<!-- STUDY DETAILS DIALOG -->
+
+<dialog id="study-dialog">
+
+  <div id="study-details">
+  </div>
+
+  <button id="close-dialog" type="button">
+    CLOSE
+  </button>
+
+</dialog>
+
+
+<footer>
+
+  <div class="logo">AFTER<span>WARD</span></div>
+
+  <p>
+    The Uncharted Neurology of Recovery.
+  </p>
+
+  <p>
+    A research-gap atlas for long-term neurological and
+    cognitive outcomes among Ebola virus disease survivors.
+  </p>
+
+  <p class="small-note">
+    Built for Blind Spot Hackathon 2026.
+    Evidence must remain transparent, traceable and verifiable.
+  </p>
+
+  <p>© 2026 AFTERWARD</p>
+
+</footer>
 
 </body>
 </html>
+
