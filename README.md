@@ -125,7 +125,15 @@ Potential future improvements include:
 - More advanced study comparisons.
 - Downloadable research summaries.
 
-## 10. Disclaimer
+## 10.AI & Development Acknowledgement
+
+AI tools were used during the development of AFTERWARD to assist with code generation, debugging, troubleshooting, and refining certain features of the platform.
+
+ChatGPT and Claude were used as development assistants to help with implementation, understand coding concepts, resolve technical issues, and improve the overall functionality and design.
+
+The project concept, research focus, problem identification, and overall direction were developed and guided by the participant. AI assistance was used as a supporting tool throughout the development process.
+
+## 11. Disclaimer
 
 AFTERWARD is an independent educational and research-mapping project.
 
@@ -134,7 +142,3 @@ It is not a clinical decision-support system, does not provide medical advice an
 All scientific interpretations should be checked against the original research.
 
 ---
-
-**AFTERWARD.**
-
-*The outbreak ends. The questions remain.*
